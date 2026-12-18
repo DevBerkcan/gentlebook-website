@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export type Crumb = { label: string; href?: string };
-
-const SITE_URL = "https://gentlebook.app";
 
 /**
  * Sichtbare Breadcrumb-Navigation + BreadcrumbList strukturierte Daten.

@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Button from "@/components/ui/Button";
-import { siteConfig } from "@/lib/siteConfig";
+import { siteConfig, SITE_URL } from "@/lib/siteConfig";
 
 export type IndustryContent = {
   slug: string;
@@ -22,8 +22,6 @@ export type IndustryContent = {
   ctaHeading: string;
   ctaText: string;
 };
-
-const SITE_URL = "https://gentlebook.app";
 
 export function IndustryLandingPage({ content }: { content: IndustryContent }) {
   return (

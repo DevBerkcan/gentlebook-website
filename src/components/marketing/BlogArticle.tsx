@@ -3,10 +3,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Button from "@/components/ui/Button";
-import { siteConfig } from "@/lib/siteConfig";
+import { siteConfig, SITE_URL } from "@/lib/siteConfig";
 import type { BlogPost } from "@/content/blog/types";
-
-const SITE_URL = "https://gentlebook.app";
 
 function slugify(text: string) {
   return text
