@@ -33,7 +33,7 @@ Production.
 | Gesamte Copy (DE/EN) | `src/lib/dictionaries.ts` |
 | Social Proof (Kennzahlen/Zitate/Logos) | `dictionaries.ts` → `socialProof` + `src/components/sections/SocialProof.tsx` (als Platzhalter markiert) |
 | **Produkt-Video** (`/how-it-works`) | Video `public/gentlebook-produktvideo.mp4`, Vorschaubild `public/videos/produkt-einblick-poster.jpg`. Das Video lädt erst nach dem Klick; bei einem neuen Video beide Dateien ersetzen und die Dauer in `productVideo.playLabel` anpassen |
-| Domain (Metadata/Sitemap/Robots) | `src/app/[locale]/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` (zentral über `SITE_URL` in `src/lib/siteConfig.ts`, Standard `https://gentlebook.de`) |
+| Domain (Metadata/Sitemap/Robots) | `src/app/[locale]/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` (zentral über `SITE_URL` in `src/lib/siteConfig.ts`, Standard `https://www.gentlebook.de`) |
 | Rechtstexte | `src/components/layout/LegalPage.tsx` — Routen `/impressum`, `/datenschutz`, `/agb` sind leere Gerüste, Inhalte kommen vom Betreiber |
 | Brand-Farben/Schatten | `tailwind.config.ts` |
 | Hero-Bühne & Kalender-Mockup | `src/components/sections/Hero.tsx`, `src/components/sections/hero/HeroCalendar.tsx` |
