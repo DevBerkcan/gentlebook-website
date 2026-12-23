@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import Features from "@/components/sections/Features";
+import FeatureOverview from "@/components/sections/FeatureOverview";
 import Showcase from "@/components/sections/Showcase";
 import FinalCta from "@/components/sections/FinalCta";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   return {
     title: dict.features.title,
-    description: dict.features.eyebrow,
+    description: `${dict.featureOverview.title} ${dict.hero.subline}`,
   };
 }
 
@@ -44,6 +45,7 @@ export default async function FeaturesPage({
       </div>
       <Showcase dict={dict} />
       <Features dict={dict} />
+      <FeatureOverview dict={dict} locale={locale} />
       <FinalCta dict={dict} locale={locale} />
     </div>
   );

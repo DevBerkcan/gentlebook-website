@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentType } from "react";
+import Link from "next/link";
 import {
   CalendarClock,
   Users,
@@ -16,6 +17,7 @@ import {
   Instagram,
   CalendarCheck,
   MapPin,
+  ArrowRight,
 } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Spotlight from "@/components/ui/Spotlight";
@@ -126,7 +128,7 @@ const visuals: Record<number, ComponentType> = {
   9: PortalVisual,
 };
 
-export default function Features({ dict, index }: { dict: Dictionary; index?: string }) {
+export default function Features({ dict, index, allHref }: { dict: Dictionary; index?: string; allHref?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -208,6 +210,13 @@ export default function Features({ dict, index }: { dict: Dictionary; index?: st
             );
           })}
         </div>
+
+        {allHref && (
+          <Link href={allHref} className="mt-10 inline-flex items-center gap-2 font-semibold text-violet hover:underline">
+            {dict.featureOverview.linkLabel}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );

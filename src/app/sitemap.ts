@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blog";
+import { landingPages } from "@/content/landingPages";
 import { SITE_URL } from "@/lib/siteConfig";
 
 // TODO vor Launch: finale Domain eintragen
@@ -25,9 +26,7 @@ const bilingualPaths = [
 // Deutschsprachige Keyword-/Ratgeberseiten ohne /en-Pendant (siehe proxy.ts /
 // jeweilige page.tsx: dynamicParams = false, nur "de").
 const germanOnlyPaths = [
-  "/buchungssystem-friseur",
-  "/buchungssystem-hundefriseur",
-  "/buchungssystem-kosmetikstudio",
+  ...landingPages.map((page) => `/${page.slug}`),
   "/blog",
   ...blogPosts.map((post) => `/blog/${post.slug}`),
 ];

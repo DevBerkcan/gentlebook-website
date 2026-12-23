@@ -192,7 +192,7 @@ export default function Hero({ dict, locale }: { dict: Dictionary; locale: Local
 
             <h1
               id="hero-title"
-              className="hero-title mt-8 font-display text-[clamp(3rem,min(9.2vw,15vh),9.5rem)] font-medium leading-[0.95] tracking-[-0.035em]"
+              className="hero-title mt-8 font-display text-[clamp(2.75rem,min(6.6vw,13vh),6.9rem)] font-medium leading-[0.95] tracking-[-0.035em]"
             >
               <span className="block">{dict.hero.titleLine1}</span>
               <span data-hero-accent className="block pb-[0.06em] pr-[0.1em] italic text-aurora">

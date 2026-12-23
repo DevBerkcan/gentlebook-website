@@ -92,7 +92,7 @@ export default function ProductDemo({ dict, locale, index }: { dict: Dictionary;
           {/* Interaktive Demo im Smartphone-Rahmen */}
           <Reveal variant="scale" delay={0.1} className="mx-auto w-full max-w-[24rem]">
             <div className="relative rounded-[3rem] bg-ink p-3 shadow-stage">
-              <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-violet/20 blur-3xl" />
+              <div aria-hidden="true" className="absolute -inset-x-4 -inset-y-10 -z-10 rounded-full bg-violet/20 sm:-inset-x-10 blur-3xl" />
               <div className="flex min-h-[34rem] flex-col overflow-hidden rounded-[2.4rem] bg-white">
                 <div className="flex justify-center pb-1 pt-3" aria-hidden="true">
                   <span className="h-6 w-28 rounded-full bg-ink" />

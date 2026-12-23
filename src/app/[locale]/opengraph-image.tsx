@@ -59,9 +59,7 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
             maxWidth: "900px",
           }}
         >
-          {locale === "de"
-            ? "Dein Kalender füllt sich von selbst."
-            : "Your calendar fills itself."}
+          {`${dict.hero.titleLine1} ${dict.hero.titleLine2}`}
         </div>
         <div style={{ marginTop: "28px", fontSize: "28px", color: "#8A8A8A", maxWidth: "820px" }}>
           {dict.hero.eyebrow}

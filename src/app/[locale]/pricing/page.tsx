@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import Pricing from "@/components/sections/Pricing";
+import PlanMatrix from "@/components/sections/PlanMatrix";
 import FinalCta from "@/components/sections/FinalCta";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
@@ -42,6 +43,7 @@ export default async function PricingPage({
         </h1>
       </div>
       <Pricing dict={dict} locale={locale} />
+      <PlanMatrix dict={dict} locale={locale} />
       <FinalCta dict={dict} locale={locale} />
     </div>
   );
