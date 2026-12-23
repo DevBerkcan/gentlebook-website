@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const nagelstudioContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const nagelstudioContent: IndustryContent = {
   h1: "Auffüllen oder Neumodellage? Dein Kalender weiß es.",
   intro:
     "Wer nach acht Wochen „Auffüllen“ bucht, sprengt deinen Tag. GentleBook prüft das schon bei der Online-Buchung und führt Kund:innen zur richtigen Leistung.",
+  answer: {
+    q: "Welches Buchungssystem eignet sich für Nagelstudios?",
+    a: `GentleBook ist ein Online-Buchungssystem für Nagelstudios, das Auffülltermine nur innerhalb deiner Frist zulässt und sonst auf die Neumodellage verweist. Kund:innen können Inspirationsfotos zur Buchung hochladen. Beides ist ab ${pricing.starter.monthly} € im Monat enthalten, die Design-Kartei ab dem Pro-Tarif.`,
+  },
   painPoints: [
     {
       title: "Auffüllen gebucht, Neumodellage nötig",

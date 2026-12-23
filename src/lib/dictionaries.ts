@@ -10,7 +10,7 @@ const de = {
   meta: {
     title: "GentleBook — Studio-Software mit Online-Terminbuchung",
     description:
-      "Online-Terminbuchung, Kundenverwaltung, digitale Kundenkarten und Mitarbeiterplanung in einer Software für Salons, Studios und Praxen. Ohne Buchungsprovision. 14 Tage kostenlos testen.",
+      "Online-Terminbuchung, Kundenkarten und Mitarbeiterplanung in einer Software für Salons, Studios und Praxen. Ohne Buchungsprovision. 14 Tage kostenlos testen.",
     ogAlt: "GentleBook — Studio-Software mit Online-Terminbuchung",
   },
   nav: {
@@ -21,7 +21,7 @@ const de = {
     faq: "FAQ",
     blog: "Ratgeber",
     login: "Anmelden",
-    cta: "Testzugang anfragen",
+    cta: "14 Tage kostenlos testen",
     ctaSecondary: "Demo ansehen",
     menuLabel: "Menü",
     languageLabel: "Sprache",
@@ -32,12 +32,12 @@ const de = {
     titleLine2: "Alles im Griff.",
     subline:
       "Online-Terminbuchung, Kundenverwaltung, digitale Kundenkarten, Mitarbeiterplanung und automatisierte Kundenbindung. Ohne Buchungsprovision und ohne verpflichtende Onlinezahlung für deine Kund:innen.",
-    ctaPrimary: "Persönliches Gespräch anfragen",
-    ctaSecondary: "Live-Demo ansehen",
+    ctaPrimary: "14 Tage kostenlos testen",
+    ctaSecondary: "Demo ansehen",
     trust: "Unverbindlich testen · In wenigen Schritten eingerichtet · Persönlicher Support",
     benefits: [
-      "14 Tage kostenlos testen",
-      "In wenigen Schritten eingerichtet",
+      `Ab ${pricing.starter.monthly} € im Monat`,
+      "Keine Buchungsprovision",
       "Für Smartphone, Tablet & Desktop",
       "Persönliche Unterstützung bei der Einrichtung",
     ],
@@ -95,9 +95,7 @@ const de = {
     eyebrow: "Erste Einblicke",
     title: "Sieh dir GentleBook in Aktion an.",
     text: "Ein kurzer Rundgang durch die echte Anwendung — von der Buchungsseite bis zum Dashboard.",
-    placeholderTitle: "Video folgt in Kürze",
-    placeholderText:
-      "Hier entsteht demnächst ein kurzer Einblick in die Anwendung. Bis dahin wirf gerne einen Blick auf die Beispielansichten weiter oben.",
+    playLabel: "Video abspielen (48 Sekunden)",
   },
   features: {
     eyebrow: "Alles drin, was dein Alltag braucht",
@@ -231,7 +229,7 @@ const de = {
     confirmedTitle: "Termin bestätigt",
     confirmedText: "So einfach kommt eine Buchung bei dir an — inklusive automatischer Bestätigung.",
     restart: "Ablauf erneut ansehen",
-    afterCtaLabel: "14 Tage kostenlos ausprobieren",
+    afterCtaLabel: "14 Tage kostenlos testen",
   },
   objections: {
     eyebrow: "Ist GentleBook auch für mein Unternehmen geeignet?",
@@ -332,7 +330,7 @@ const de = {
         text: "Kund:innen buchen selbstständig, Termine erscheinen zentral im System — inklusive automatischer Bestätigung.",
       },
     ],
-    ctaLabel: "Jetzt eigene Buchungsseite erstellen",
+    ctaLabel: "14 Tage kostenlos testen",
     shareHeading: "So teilst du deinen Buchungslink",
     shareChannels: [
       "Eigene Website",
@@ -372,8 +370,8 @@ const de = {
     billedYearly: "bei jährlicher Zahlung",
     trialDuration: "/ 14 Tage",
     popular: "Empfohlen",
-    ctaTrial: "Testzugang anfragen",
-    ctaActivate: "Plan anfragen",
+    ctaTrial: "14 Tage kostenlos testen",
+    ctaActivate: "14 Tage kostenlos testen",
     ctaContact: "Agency anfragen",
     disclaimer:
       "Monatlich oder jährlich im Voraus · Jederzeit zum Periodenende kündbar · Keine Provision pro Buchung.",
@@ -470,9 +468,15 @@ const de = {
     ],
   },
   faq: {
+    allLabel: "Alle Fragen und Antworten",
     eyebrow: "Noch Fragen?",
     title: "Die häufigsten Fragen — ehrlich beantwortet.",
     items: [
+      {
+        home: true,
+        q: "Was ist GentleBook?",
+        a: `GentleBook ist eine webbasierte Studio-Software mit Online-Terminbuchung für Salons, Studios und Praxen. Kund:innen buchen rund um die Uhr selbst, du verwaltest Kalender, Team, Räume und Kundendaten an einem Ort. Der Einstieg kostet ${pricing.starter.monthly} € im Monat, ohne Provision auf Buchungen.`,
+      },
       {
         q: "Was ist ein Online-Buchungssystem?",
         a: "Ein Online-Buchungssystem ist eine Software, über die Kund:innen Termine selbstständig über eine Webseite buchen — ohne Anruf. Das Unternehmen verwaltet dabei Leistungen, Mitarbeiter:innen und Verfügbarkeiten zentral an einem Ort, GentleBook bestätigt und erinnert automatisch per E-Mail.",
@@ -482,6 +486,7 @@ const de = {
         a: "GentleBook eignet sich für Dienstleistungsunternehmen, die Termine vergeben — zum Beispiel Friseure, Barbershops, Kosmetik- und Nagelstudios, Hundefriseure, Coaches, Fotograf:innen, Physiotherapie- und Wellnessanbieter, Werkstätten oder andere lokale Dienstleister.",
       },
       {
+        home: true,
         q: "Wie aufwendig ist der Umstieg von Terminbuch oder Excel?",
         a: "In wenigen Schritten eingerichtet: Leistungen anlegen, Arbeitszeiten eintragen, Buchungslink teilen. Bestehende Termine trägst du einmalig nach, danach läuft alles an einem Ort.",
       },
@@ -490,10 +495,12 @@ const de = {
         a: "Nein. Die Einrichtung ist als geführter Ablauf gedacht, keine Installation oder Programmierung nötig. Bei Fragen unterstützt dich unser persönlicher Support.",
       },
       {
+        home: true,
         q: "Was passiert mit den Daten meiner Kund:innen?",
         a: "Deine Kundendaten gehören dir. Der Umgang mit Daten ist bei GentleBook bewusst datenschutzbewusst gestaltet. Die verbindlichen Details findest du in unserer Datenschutzerklärung und auf der Seite zur Auftragsverarbeitung.",
       },
       {
+        home: true,
         q: "Brauchen meine Kund:innen eine App?",
         a: "Nein. Deine Buchungsseite läuft im Browser — auf dem Handy genauso wie am Laptop oder Tablet. Kund:innen klicken deinen Link, wählen Leistung, Zeit und Teammitglied und bekommen eine automatische Bestätigung per E-Mail.",
       },
@@ -514,10 +521,12 @@ const de = {
         a: "GentleBook verschickt automatische Bestätigungen direkt nach der Buchung sowie Erinnerungen im Vorfeld des Termins, um Terminausfälle zu reduzieren.",
       },
       {
+        home: true,
         q: "Kann ich jederzeit kündigen?",
         a: "Ja. Monats- und Jahresabos können jederzeit zum Ende des laufenden Abrechnungszeitraums gekündigt werden. Die verbindlichen Details stehen in den AGB.",
       },
       {
+        home: true,
         q: "Nimmt GentleBook eine Provision auf meine Buchungen?",
         a: "Nein. Du zahlst den festen Preis deines gewählten Monats- oder Jahresabos — unabhängig davon, wie viele Termine über deine Buchungsseite eingehen. Es gibt keine Provision pro Buchung.",
       },
@@ -526,6 +535,7 @@ const de = {
         a: "Die KI-Funktionen im Agency-Plan nutzen ein monatliches KI-Kontingent, das für den normalen Studioalltag großzügig bemessen ist und sich zu Beginn jedes Monats erneuert. Bei 80 % Verbrauch bekommst du eine E-Mail. Ist das Kontingent aufgebraucht, laufen Service-Finder und Chat automatisch ohne KI weiter — deine Kund:innen bekommen weiterhin passende Vorschläge, nur ohne KI-Formulierung. Mehr Kontingent kannst du jederzeit bei uns anfragen.",
       },
       {
+        home: true,
         q: "Was passiert nach der 14-tägigen Testphase?",
         a: "Im Trial kannst du GentleBook 14 Tage kostenlos mit allen Funktionen außer KI-Funktionen sowie unbegrenzten Mitarbeitern, Services und Buchungen ausprobieren. Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt — deine Daten gehen dabei nicht verloren. Eine Kreditkarte ist nicht erforderlich. Es entsteht kein automatisches kostenpflichtiges Abonnement.",
       },
@@ -541,8 +551,8 @@ const de = {
   },
   finalCta: {
     title: "Deine Kunden möchten buchen. Mach es ihnen einfach.",
-    text: "Sprich mit uns über deinen Betrieb. Anschließend richten wir GentleBook ein und schalten den kostenlosen 14-Tage-Test nach deiner Bestätigung frei.",
-    ctaPrimary: "Testzugang anfragen",
+    text: "Trag dich ein, bestätige deine E-Mail-Adresse und leg direkt los. Der Test läuft 14 Tage und endet von selbst.",
+    ctaPrimary: "14 Tage kostenlos testen",
     ctaSecondary: "Persönliche Demo buchen",
     trust: "14 Tage kostenlos testen · Persönlicher Support · Einfache Einrichtung",
   },
@@ -552,6 +562,7 @@ const de = {
     product: "Produkt",
     help: "Hilfe",
     legal: "Rechtliches",
+    about: "Über GentleBook",
     social: "Social",
     imprint: "Impressum",
     privacy: "Datenschutz",
@@ -627,14 +638,15 @@ const de = {
     "Andere Dienstleistung",
   ],
   registerPage: {
-    eyebrow: "Testzugang anfragen",
-    title: "Lass uns deinen GentleBook-Test vorbereiten.",
+    eyebrow: "14 Tage kostenlos",
+    title: "Starte deinen GentleBook-Test.",
     subtitle:
-      "Sende uns deine Anfrage. Nach einem persönlichen Gespräch richten wir deinen Mandanten ein und senden dir die Unterlagen zur Testfreischaltung.",
-    sideHeading: "Was dich erwartet",
+      "Trag dich ein, bestätige den Link in der E-Mail und leg dein Passwort fest. Danach ist dein Buchungssystem sofort nutzbar.",
+    sideHeading: "So geht es weiter",
     sideBullets: [
-      "Persönliches Gespräch vor der Einrichtung",
-      "14 Tage ab deiner ausdrücklichen Freischaltung",
+      "Du bekommst sofort eine E-Mail mit deinem Link",
+      "Du bestätigst AGB und AVV, damit starten die 14 Tage",
+      "Keine Kreditkarte, kein automatisches Abo",
       "Persönliche Unterstützung bei Fragen",
       "Für Smartphone, Tablet & Desktop",
     ],
@@ -646,16 +658,22 @@ const de = {
       companyLabel: "Unternehmen / Studio",
       industryLabel: "Branche",
       industryPlaceholder: "Branche auswählen",
-      submit: "Persönliches Gespräch anfragen",
-      submitting: "Wird gesendet …",
-      privacyHint: "Informationen zur Verarbeitung deiner Anfrage findest du in unserer",
+      submit: "Test kostenlos starten",
+      submitting: "Wird eingerichtet …",
+      privacyLabel: "Ich habe die Datenschutzerklärung zur Kenntnis genommen.",
+      hint: "GentleBook richtet sich an Unternehmen und Selbstständige. Der Test beginnt erst, wenn du den Link in der E-Mail bestätigst.",
+      privacyHint: "Wie wir deine Angaben verarbeiten, steht in unserer",
       privacyLink: "Datenschutzerklärung.",
       errorRequired: "Bitte ausfüllen.",
       errorEmail: "Bitte eine gültige E-Mail-Adresse angeben.",
       errorGeneric: "Etwas ist schiefgelaufen. Bitte versuch es später erneut.",
-      successTitle: "Danke! Deine Anfrage ist da.",
+      successTitle: "Schau in dein Postfach.",
       successText:
-        "Wir melden uns für ein persönliches Gespräch. Der Test beginnt erst nach Einrichtung und deiner gesonderten Bestätigung von AGB und AVV.",
+        "Wir haben eine E-Mail an {email} geschickt. Klick auf den Link darin, dann startet dein Test. Nichts angekommen? Sieh bitte auch im Spam-Ordner nach.",
+      fallbackTitle: "Danke! Deine Anmeldung ist da.",
+      fallbackText:
+        "Die automatische Einrichtung ist gerade nicht erreichbar. Wir richten deinen Testzugang von Hand ein und melden uns per E-Mail.",
+      errorLimit: "Zu viele Versuche. Bitte warte etwas und versuch es dann erneut.",
     },
   },
   demoPage: {
@@ -768,7 +786,7 @@ const en: typeof de = {
     faq: "FAQ",
     blog: "Guides",
     login: "Log in",
-    cta: "Request trial access",
+    cta: "Try free for 14 days",
     ctaSecondary: "Watch demo",
     menuLabel: "Menu",
     languageLabel: "Language",
@@ -779,12 +797,12 @@ const en: typeof de = {
     titleLine2: "All under control.",
     subline:
       "Online booking, client management, digital client cards, staff scheduling and automated client loyalty. No booking commission and no mandatory online payment for your clients.",
-    ctaPrimary: "Request a personal conversation",
-    ctaSecondary: "Watch the live demo",
+    ctaPrimary: "Try free for 14 days",
+    ctaSecondary: "Watch demo",
     trust: "Try it risk-free · Set up in a few steps · Personal support",
     benefits: [
-      "Free for 14 days",
-      "Set up in a few steps",
+      `From €${pricing.starter.monthly} per month`,
+      "No booking commission",
       "Works on phone, tablet & desktop",
       "Personal support during setup",
     ],
@@ -842,9 +860,7 @@ const en: typeof de = {
     eyebrow: "First look",
     title: "See GentleBook in action.",
     text: "A short walkthrough of the real application — from the booking page to the dashboard.",
-    placeholderTitle: "Video coming soon",
-    placeholderText:
-      "A short walkthrough of the application will be added here soon. Until then, take a look at the sample views above.",
+    playLabel: "Play video (48 seconds)",
   },
   features: {
     eyebrow: "Everything your day-to-day needs",
@@ -978,7 +994,7 @@ const en: typeof de = {
     confirmedTitle: "Appointment confirmed",
     confirmedText: "This is how a booking reaches you — including an automatic confirmation.",
     restart: "Watch the flow again",
-    afterCtaLabel: "Request trial access",
+    afterCtaLabel: "Try free for 14 days",
   },
   objections: {
     eyebrow: "Is GentleBook right for my business?",
@@ -1078,7 +1094,7 @@ const en: typeof de = {
         text: "Clients book themselves, appointments appear centrally in the system — with automatic confirmation.",
       },
     ],
-    ctaLabel: "Create your booking page now",
+    ctaLabel: "Try free for 14 days",
     shareHeading: "How to share your booking link",
     shareChannels: [
       "Your own website",
@@ -1114,8 +1130,8 @@ const en: typeof de = {
     billedYearly: "with annual billing",
     trialDuration: "/ 14 days",
     popular: "Recommended",
-    ctaTrial: "Request trial access",
-    ctaActivate: "Request plan",
+    ctaTrial: "Try free for 14 days",
+    ctaActivate: "Try free for 14 days",
     ctaContact: "Request Agency",
     disclaimer:
       "Monthly or annual billing in advance · Cancel at the end of the billing period · No booking commission.",
@@ -1212,9 +1228,15 @@ const en: typeof de = {
     ],
   },
   faq: {
+    allLabel: "All questions and answers",
     eyebrow: "Questions?",
     title: "The most common questions — answered honestly.",
     items: [
+      {
+        home: true,
+        q: "What is GentleBook?",
+        a: `GentleBook is web-based studio software with online booking for salons, studios and practices. Clients book around the clock, you manage calendar, staff, rooms and client data in one place. Plans start at €${pricing.starter.monthly} per month with no commission on bookings.`,
+      },
       {
         q: "What is an online booking system?",
         a: "An online booking system is software that lets clients schedule appointments themselves through a website — no phone call needed. The business manages services, staff and availability in one place, and GentleBook confirms and reminds automatically by email.",
@@ -1224,6 +1246,7 @@ const en: typeof de = {
         a: "GentleBook suits service businesses that schedule appointments — for example hair salons, barbershops, beauty and nail studios, dog groomers, coaches, photographers, physiotherapy and wellness providers, workshops, or other local service providers.",
       },
       {
+        home: true,
         q: "How much effort is switching from a paper book or spreadsheet?",
         a: "Set up in a few steps: create your services, set working hours, share your booking link. Existing appointments are added once, then everything lives in one place.",
       },
@@ -1232,10 +1255,12 @@ const en: typeof de = {
         a: "No. Setup is designed as a guided process, no installation or coding required. Our personal support is there if you have questions.",
       },
       {
+        home: true,
         q: "What happens to my clients' data?",
         a: "Your client data belongs to you. Data handling at GentleBook is designed with privacy in mind. The binding details are covered in our privacy policy and on our data processing page.",
       },
       {
+        home: true,
         q: "Do my clients need an app?",
         a: "No. Your booking page runs in the browser — on a phone just as well as on a laptop or tablet. Clients open your link, pick a service, time and team member, and receive an automatic confirmation email.",
       },
@@ -1256,10 +1281,12 @@ const en: typeof de = {
         a: "GentleBook sends automatic confirmations right after booking and reminders ahead of the appointment to help reduce no-shows.",
       },
       {
+        home: true,
         q: "Can I cancel any time?",
         a: "Yes. Monthly and annual subscriptions can be cancelled at the end of the current billing period. The binding details are set out in our terms of service.",
       },
       {
+        home: true,
         q: "Does GentleBook take a commission on my bookings?",
         a: "No. You pay the fixed price of your selected monthly or annual subscription — no matter how many appointments come in through your booking page. There's no commission per booking.",
       },
@@ -1268,6 +1295,7 @@ const en: typeof de = {
         a: "The AI features in the Agency plan use a monthly AI allowance that is generous for everyday studio use and renews at the start of each month. You'll get an email at 80% usage. If the allowance runs out, the Service Finder and chat keep working automatically without AI — your customers still get matching suggestions, just without the AI wording. You can request more allowance from us at any time.",
       },
       {
+        home: true,
         q: "What happens after the 14-day trial?",
         a: "During the trial you can try GentleBook free with all features except AI features and unlimited staff, services and bookings. Without an active plan, admin access is locked afterwards — your data isn't lost. No credit card is required. The trial does not automatically convert to a paid subscription.",
       },
@@ -1283,8 +1311,8 @@ const en: typeof de = {
   },
   finalCta: {
     title: "Your customers want to book. Make it easy for them.",
-    text: "Talk to us about your business. We then prepare GentleBook and activate the free 14-day trial after your confirmation.",
-    ctaPrimary: "Request trial access",
+    text: "Sign up, confirm your email address and get started. The trial runs for 14 days and ends by itself.",
+    ctaPrimary: "Try free for 14 days",
     ctaSecondary: "Book a personal demo",
     trust: "14 days free · Personal support · Easy setup",
   },
@@ -1294,6 +1322,7 @@ const en: typeof de = {
     product: "Product",
     help: "Help",
     legal: "Legal",
+    about: "About GentleBook",
     social: "Social",
     imprint: "Imprint",
     privacy: "Privacy",
@@ -1369,14 +1398,15 @@ const en: typeof de = {
     "Other service business",
   ],
   registerPage: {
-    eyebrow: "Request trial access",
-    title: "Let us prepare your GentleBook trial.",
+    eyebrow: "Free for 14 days",
+    title: "Start your GentleBook trial.",
     subtitle:
-      "Send us your request. After a personal conversation, we prepare your workspace and send you the documents for trial activation.",
-    sideHeading: "What to expect",
+      "Sign up, confirm the link in the email and set your password. Your booking system is then ready to use right away.",
+    sideHeading: "What happens next",
     sideBullets: [
-      "Personal conversation before setup",
-      "14 days from your explicit activation",
+      "You get an email with your link right away",
+      "You accept the terms and DPA, which starts the 14 days",
+      "No credit card, no automatic subscription",
       "Personal support if you have questions",
       "Works on phone, tablet & desktop",
     ],
@@ -1387,15 +1417,20 @@ const en: typeof de = {
       companyLabel: "Company / studio",
       industryLabel: "Industry",
       industryPlaceholder: "Select industry",
-      submit: "Request a personal conversation",
-      submitting: "Sending …",
-      privacyHint: "Information about how we process your request is available in our",
+      submit: "Start free trial",
+      submitting: "Setting up …",
+      privacyLabel: "I have read and acknowledged the privacy policy.",
+      hint: "GentleBook is for businesses and self-employed people. The trial only starts once you confirm the link in the email. The email is in German.",
+      privacyHint: "How we process your details is explained in our",
       privacyLink: "privacy policy.",
       errorRequired: "Please fill this in.",
       errorEmail: "Please enter a valid email address.",
       errorGeneric: "Something went wrong. Please try again later.",
-      successTitle: "Thanks! We've got your request.",
-      successText: "We'll contact you for a personal conversation. The trial begins only after setup and your separate acceptance of the terms and DPA.",
+      successTitle: "Check your inbox.",
+      successText: "We've sent an email to {email}. Click the link in it to start your trial. Nothing there? Please check your spam folder too.",
+      fallbackTitle: "Thanks! We've got your sign-up.",
+      fallbackText: "Automatic setup is unavailable right now. We'll set up your trial by hand and get back to you by email.",
+      errorLimit: "Too many attempts. Please wait a while and try again.",
     },
   },
   demoPage: {

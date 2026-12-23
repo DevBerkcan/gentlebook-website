@@ -2,6 +2,7 @@ export type BlogSection = {
   heading: string;
   paragraphs: string[];
   list?: string[];
+  table?: { head: string[]; rows: string[][] };
 };
 
 export type BlogPost = {
@@ -15,4 +16,6 @@ export type BlogPost = {
   updatedAt: string; // ISO-Datum
   sections: BlogSection[];
   faq: { q: string; a: string }[];
+  /** Pfade weiterführender Seiten (Titel kommen aus den Zielseiten) */
+  related: string[];
 };

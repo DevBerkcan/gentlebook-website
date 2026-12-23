@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const physiotherapieContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const physiotherapieContent: IndustryContent = {
   h1: "Sechs Einheiten, ein Schritt",
   intro:
     "Eine Verordnung bedeutet selten einen Termin, sondern sechs oder zehn. In GentleBook legst du die Verordnung an und buchst die ganze Serie auf einmal.",
+  answer: {
+    q: "Welche Terminsoftware eignet sich für Physiotherapiepraxen?",
+    a: `GentleBook verwaltet Verordnungen mit Einheiten, Frequenz und Restzähler und bucht die ganze Behandlungsserie in einem Schritt. Räume und Liegen werden mitgeplant. Das ist ab ${pricing.starter.monthly} € im Monat enthalten. Eine Abrechnung mit Krankenkassen bietet GentleBook nicht.`,
+  },
   painPoints: [
     {
       title: "Jede Einheit einzeln eintragen",

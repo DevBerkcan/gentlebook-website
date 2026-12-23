@@ -15,6 +15,12 @@ export const SITE_URL = (
   "https://gentlebook.de"
 ).replace(/\/$/, "");
 
+/** API der App: Das Testformular legt hier das Buchungssystem an. */
+export const TRIAL_SIGNUP_URL = `${(
+  process.env.NEXT_PUBLIC_GENTLEBOOK_API_URL ??
+  "https://gentlebook.runasp.net/api"
+).replace(/\/$/, "")}/public/trial-signup`;
+
 export const siteConfig = {
   name: "GentleBook",
   parentCompany: "GentleGroup",
@@ -29,6 +35,8 @@ export const siteConfig = {
   // verlinkt "Anmelden" direkt dorthin statt auf eine eigene Login-Seite.
   externalAppUrl,
   externalLoginUrl: `${externalAppUrl}/admin/login`,
+  // Echte Profil-URLs eintragen: erscheinen dann im Footer und als sameAs im Schema.
+  social: { instagram: "", linkedin: "" },
   whatsappNumber: "491754701892",
   team: [
     {
@@ -53,6 +61,7 @@ export const siteConfig = {
     industries: "/industries",
     howItWorks: "/how-it-works",
     faq: "/faq",
+    about: "/about",
     blog: "/blog",
     contact: "/contact",
     login: "/login",

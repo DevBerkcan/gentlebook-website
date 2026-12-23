@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const friseurContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const friseurContent: IndustryContent = {
   h1: "Online-Terminbuchung für Friseursalons",
   intro:
     "Ob Waschen-Schneiden-Föhnen oder mehrstündige Balayage: Mit GentleBook buchen deine Kund:innen den passenden Termin bei der richtigen Person selbst — auch abends und am Wochenende.",
+  answer: {
+    q: "Welches Buchungssystem eignet sich für Friseure?",
+    a: `GentleBook ist ein Online-Buchungssystem für Friseursalons ab ${pricing.starter.monthly} € im Monat. Kund:innen wählen Leistung, Haarlänge, Stylist:in und Uhrzeit selbst, Preis und Dauer passen sich an die Haarlänge an. Ab dem Pro-Tarif kommen Farbrezepturen und automatische Kundenrückgewinnung dazu. Eine Provision pro Buchung gibt es nicht.`,
+  },
   painPoints: [
     {
       title: "Behandlungen mit sehr unterschiedlicher Dauer",

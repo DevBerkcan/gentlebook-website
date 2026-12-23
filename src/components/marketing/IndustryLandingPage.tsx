@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import type { MinPlan } from "@/content/featureCatalog";
 import { getLandingPage } from "@/content/landingPages";
 import { getDictionary } from "@/lib/dictionaries";
+import { faqSchema, webPageSchema } from "@/lib/schema";
 import { siteConfig, SITE_URL } from "@/lib/siteConfig";
 
 export type IndustryContent = {
@@ -18,6 +19,8 @@ export type IndustryContent = {
   metaDescription: string;
   h1: string;
   intro: string;
+  /** Direkte, für sich verständliche Antwort auf die wichtigste Suchfrage (AEO/GEO) */
+  answer: { q: string; a: string };
   /** Überschriften nur bei Funktionsseiten nötig, sonst aus industryLabel gebildet */
   painHeading?: string;
   painPoints: { title: string; text: string }[];
@@ -57,17 +60,8 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
           ],
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: content.faq.map((item) => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }}
-      />
+      <JsonLd data={faqSchema([content.answer, ...content.faq])} />
+      <JsonLd data={webPageSchema({ path: `/${content.slug}`, name: content.h1, description: content.metaDescription })} />
 
       <div className="u-container">
         <nav aria-label="Breadcrumb" className="mb-6">
@@ -123,6 +117,14 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
           {content.showWalletCard && <WalletCard card={dict.wallet.card} />}
         </div>
       </div>
+
+      {/* Direkte Antwort auf die Suchfrage */}
+      <section className="u-container mt-16">
+        <div className="rounded-3xl border border-violet/20 bg-brand-gradient-soft p-6 sm:p-8">
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">{content.answer.q}</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-ink/80">{content.answer.a}</p>
+        </div>
+      </section>
 
       {/* Branchenspezifische Herausforderungen */}
       <div className="u-container mt-16">

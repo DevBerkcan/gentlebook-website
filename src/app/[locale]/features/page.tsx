@@ -1,25 +1,14 @@
-import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import Features from "@/components/sections/Features";
 import FeatureOverview from "@/components/sections/FeatureOverview";
 import Showcase from "@/components/sections/Showcase";
 import FinalCta from "@/components/sections/FinalCta";
+import { seoPages } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
-  return {
-    title: dict.features.title,
-    description: `${dict.featureOverview.title} ${dict.hero.subline}`,
-  };
-}
+export const generateMetadata = pageMetadata("features");
 
 export default async function FeaturesPage({
   params,
@@ -39,8 +28,8 @@ export default async function FeaturesPage({
             { label: dict.nav.features },
           ]}
         />
-        <h1 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-violet">
-          {dict.nav.features}
+        <h1 className="font-display text-xl font-medium text-violet sm:text-2xl">
+          {seoPages.features[locale].h1}
         </h1>
       </div>
       <Showcase dict={dict} />

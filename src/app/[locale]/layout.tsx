@@ -15,6 +15,7 @@ import CookieConsent from "@/components/layout/CookieConsent";
 import ContactModal from "@/components/layout/ContactModal";
 import AccessibilityTool from "@/components/layout/AccessibilityTool";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { siteSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/siteConfig";
 
 const germanOnlyPaths = [
@@ -54,6 +55,11 @@ export async function generateMetadata({
       title: dict.meta.title,
       description: dict.meta.description,
     },
+    // Bestätigungscodes aus Google Search Console und Bing Webmaster Tools
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+      other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+    },
     robots: {
       index: true,
       follow: true,
@@ -86,25 +92,7 @@ export default async function LocaleLayout({
       className={`${fontBody.variable} ${fontDisplay.variable}`}
     >
       <body className="grain">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "GentleBook",
-            url: SITE_URL,
-            logo: `${SITE_URL}/brand/svg/gentlebook-logo-horizontal.svg`,
-            // TODO vor Launch: echte Kontakt-/Support-Adresse ergänzen, sobald final.
-          }}
-        />
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "GentleBook",
-            url: SITE_URL,
-            inLanguage: locale === "de" ? "de-DE" : "en-US",
-          }}
-        />
+        <JsonLd data={siteSchema(locale)} />
         <a
           href="#main-content"
           className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

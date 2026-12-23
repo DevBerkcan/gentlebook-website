@@ -63,4 +63,5 @@ export const terminbuchungDigitalisierenGuide: BlogPost = {
       a: "Telefonische Anfragen lassen sich weiterhin manuell im Kalender eintragen — online gebuchte und manuell eingetragene Termine erscheinen gemeinsam an einer Stelle.",
     },
   ],
+  related: ["/blog/buchungslink-instagram-google-einrichten", "/how-it-works"],
 };

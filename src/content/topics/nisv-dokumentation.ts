@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const nisvDokumentationContent: IndustryContent = {
@@ -10,6 +11,10 @@ export const nisvDokumentationContent: IndustryContent = {
   h1: "NiSV-Dokumentation direkt am Termin",
   intro:
     "Wer mit Laser, IPL, Hochfrequenz, Ultraschall oder EMS arbeitet, muss vieles nachweisen. GentleBook führt Fachkunde, Gerätebuch und Protokolle an einem Ort, verbunden mit Kund:in und Termin.",
+  answer: {
+    q: "Welche Software hilft bei der NiSV-Dokumentation?",
+    a: `GentleBook führt Fachkunde-Nachweise, Gerätebuch, Beratungs- und Behandlungsprotokolle für Laser, IPL, Hochfrequenz, Ultraschall und EMS digital, verbunden mit Kund:in und Termin. Das Modul gibt es für Kosmetikstudios ab dem Pro-Tarif für ${pricing.professional.monthly} € im Monat. Es ersetzt keine Rechtsberatung.`,
+  },
   painHeading: "Wo Papierordner an ihre Grenzen kommen",
   painPoints: [
     { title: "Unterlagen an fünf Orten", text: "Zertifikate im Büro, Gerätebuch beim Gerät, Einwilligungen im Ordner. Bei einer Kontrolle beginnt die Suche." },

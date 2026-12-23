@@ -68,4 +68,5 @@ export const onlineBuchungssystemGuide: BlogPost = {
       a: "Nein, es übernimmt die organisatorische Terminvereinbarung. Der persönliche Kontakt findet weiterhin beim Termin selbst statt.",
     },
   ],
+  related: ["/blog/was-kostet-ein-online-buchungssystem", "/features"],
 };

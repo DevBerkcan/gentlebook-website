@@ -22,7 +22,7 @@ const PRICE_FORMATTERS: Record<Locale, Intl.NumberFormat> = {
  * Preise kommen zentral aus lib/pricing.ts (Platzhalter/TBD) —
  * hier wird nur gerendert.
  */
-export default function Pricing({ dict, locale, index }: { dict: Dictionary; locale: Locale; index?: string }) {
+export default function Pricing({ dict, locale, index, compact = false }: { dict: Dictionary; locale: Locale; index?: string; compact?: boolean }) {
   const [yearly, setYearly] = useState(false);
   const t = dict.pricingSection;
   const priceFormatter = PRICE_FORMATTERS[locale];
@@ -158,7 +158,7 @@ export default function Pricing({ dict, locale, index }: { dict: Dictionary; loc
                     }
                     size="lg"
                     variant={highlighted ? "light" : "outline"}
-                    className="relative mt-8 w-full"
+                    className="relative mt-8 w-full whitespace-nowrap !px-3"
                   >
                     {plan.id === "trial" ? t.ctaTrial : plan.id === "business" ? t.ctaContact : t.ctaActivate}
                   </Button>
@@ -178,14 +178,14 @@ export default function Pricing({ dict, locale, index }: { dict: Dictionary; loc
           </Link>
         </p>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-[1.75rem] border border-ink/[0.07] bg-ink/[0.07] sm:grid-cols-2 lg:grid-cols-4">
+        {!compact && <div className="mt-12 grid gap-px overflow-hidden rounded-[1.75rem] border border-ink/[0.07] bg-ink/[0.07] sm:grid-cols-2 lg:grid-cols-4">
           {t.conditions.map((condition) => (
             <div key={condition.title} className="bg-porcelain p-6">
               <h3 className="text-sm font-semibold text-ink">{condition.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{condition.text}</p>
             </div>
           ))}
-        </div>
+        </div>}
 
         <p className="mt-6 text-center text-xs leading-relaxed text-mist">{t.disclaimer}</p>
       </div>

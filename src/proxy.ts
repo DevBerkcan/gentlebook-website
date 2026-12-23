@@ -9,6 +9,9 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Vorschaubilder (Open Graph) unter ihrer internen Adresse ausliefern
+  if (pathname === "/de/opengraph-image") return NextResponse.next();
+
   // /de → / (Redirect, damit es nur EINE deutsche URL gibt)
   if (pathname === "/de" || pathname.startsWith("/de/")) {
     const url = request.nextUrl.clone();

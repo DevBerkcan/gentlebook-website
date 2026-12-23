@@ -5,7 +5,6 @@ import { ArrowRight, Check, Play } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Magnetic from "@/components/ui/Magnetic";
-import AuroraCanvas from "@/components/effects/AuroraCanvas";
 import HeroCalendar from "./hero/HeroCalendar";
 import { gsap, SplitText, MOTION_OK, DESKTOP_MOTION } from "@/lib/gsap";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -47,7 +46,7 @@ function LiveBadge({ locale }: { locale: Locale }) {
 
 /**
  * Hero als gepinnte Bühne (Desktop):
- * 1. Intro — Headline steigt Wort für Wort aus der Maske, Polarlicht blendet ein
+ * 1. Intro — Headline steigt Wort für Wort aus der Maske (Hintergrund bewusst einfarbig)
  * 2. Scroll — die Copy tritt zurück, der geneigte Kalender richtet sich auf
  *    und füllt sich Termin für Termin; Kennzahlen zählen mit, Toasts erscheinen.
  * Mobil & bei Reduced Motion: normaler Fluss, Kalender statisch darunter.
@@ -123,7 +122,6 @@ export default function Hero({ dict, locale }: { dict: Dictionary; locale: Local
         });
 
         tl.to(q("[data-hero-copy]"), { y: -160, opacity: 0, duration: 0.3, ease: "power1.in" }, 0)
-          .to(q("[data-hero-aurora]"), { opacity: 0.45, duration: 0.5 }, 0)
           .fromTo(
             q(".hero-calendar"),
             { y: () => window.innerHeight * 0.66, rotateX: 42, scale: 0.84 },
@@ -178,11 +176,6 @@ export default function Hero({ dict, locale }: { dict: Dictionary; locale: Local
       aria-labelledby="hero-title"
     >
       <div className="hero-sticky relative overflow-hidden">
-        <div data-hero-aurora className="absolute inset-0">
-          <AuroraCanvas />
-        </div>
-        <div aria-hidden="true" className="stage-grid pointer-events-none absolute inset-0" />
-
         <div className="u-container relative pt-32 sm:pt-36 lg:pt-[clamp(7rem,15vh,10rem)]">
           <div data-hero-copy>
             <div data-hero-fade className="flex items-center justify-between gap-4">
