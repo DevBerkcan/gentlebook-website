@@ -88,8 +88,8 @@ export default function ContactForm({ dict, locale }: { dict: Copy; locale: Loca
       {isAgencyRequest && (
         <div className="rounded-2xl border border-violet/20 bg-brand-gradient-soft/40 p-4 text-sm text-ink">
           {locale === "de"
-            ? "Deine Anfrage zum Agency-Plan: Wir melden uns mit einem persönlichen Angebot (Monats- und Jahrespreis)."
-            : "Your Agency plan request: we'll get back to you with a personal offer (monthly and annual pricing)."}
+            ? "Deine Anfrage zum Agency-Plan (99 € im Monat oder 950 € im Jahr): Wir melden uns, besprechen dein Studio und schalten den Plan frei."
+            : "Your Agency plan request (€99 per month or €950 per year): we'll get back to you, talk about your studio and activate the plan."}
         </div>
       )}
 
