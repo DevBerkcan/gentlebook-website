@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
-import { siteConfig } from "@/lib/siteConfig";
+import { siteConfig, TRIAL_SIGNUP_URL } from "@/lib/siteConfig";
 import { localizedPath, type Locale } from "@/lib/locales";
 
 type Copy = {
@@ -13,9 +13,10 @@ type Copy = {
   companyLabel: string;
   industryLabel: string;
   industryPlaceholder: string;
-  industries: string[];
   submit: string;
   submitting: string;
+  privacyLabel: string;
+  hint: string;
   privacyHint: string;
   privacyLink: string;
   errorRequired: string;
@@ -23,14 +24,55 @@ type Copy = {
   errorGeneric: string;
   successTitle: string;
   successText: string;
+  fallbackTitle: string;
+  fallbackText: string;
+  errorLimit: string;
 };
+
+/** Werte wie IndustryType in der App-API. */
+const industries: { value: string; de: string; en: string }[] = [
+  { value: "Hairdresser", de: "Friseursalon", en: "Hair salon" },
+  { value: "Barbershop", de: "Barbershop", en: "Barbershop" },
+  { value: "Beauty", de: "Kosmetik- & Beautystudio", en: "Beauty & cosmetics studio" },
+  { value: "Nail", de: "Nagelstudio", en: "Nail studio" },
+  { value: "Tattoo", de: "Tattoostudio", en: "Tattoo studio" },
+  { value: "Massage", de: "Massage", en: "Massage" },
+  { value: "Physio", de: "Physiotherapie", en: "Physiotherapy" },
+  { value: "Other", de: "Andere Branche", en: "Other industry" },
+];
+
+class SignupError extends Error {}
 
 const inputClass =
   "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet";
 
 export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale }) {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "fallback" | "error">("idle");
+  const [email, setEmail] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  /** true: Buchungssystem vorbereitet und E-Mail verschickt. false: App nicht erreichbar. */
+  async function createTrial(payload: Record<string, unknown>): Promise<boolean> {
+    let res: Response;
+    try {
+      res = await fetch(TRIAL_SIGNUP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch {
+      return false;
+    }
+    if (res.ok) return true;
+    if (res.status === 429) throw new SignupError(dict.errorLimit);
+    if (res.status === 400) {
+      const body = await res.json().catch(() => null);
+      throw new SignupError(locale === "de" && typeof body?.message === "string" ? body.message : dict.errorGeneric);
+    }
+    return false;
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -46,6 +88,7 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
     if (!email) nextErrors.email = dict.errorRequired;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = dict.errorEmail;
     if (!company) nextErrors.company = dict.errorRequired;
+    if (!industry) nextErrors.industry = dict.errorRequired;
     if (!privacyAcknowledged) nextErrors.privacyAcknowledged = dict.errorRequired;
 
     setErrors(nextErrors);
@@ -54,25 +97,35 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
     setStatus("submitting");
     trackEvent("signup_started");
     try {
-      const res = await fetch("/api/trial", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, industry, locale, privacyAcknowledged }),
-      });
-      if (!res.ok) throw new Error("request_failed");
-      setStatus("success");
+      const website = String(form.get("website") ?? "");
+      const created = await createTrial({ name, email, company, industry, privacyAcknowledged, website });
+      if (!created) {
+        // App nicht erreichbar: Anmeldung per E-Mail ans Team, damit niemand verloren geht.
+        const res = await fetch("/api/trial", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, company, industry, locale, privacyAcknowledged }),
+        });
+        if (!res.ok) throw new Error("request_failed");
+      }
+      setEmail(email);
+      setStatus(created ? "success" : "fallback");
       trackEvent("signup_completed");
-    } catch {
+    } catch (error) {
+      setErrorMessage(error instanceof SignupError ? error.message : dict.errorGeneric);
       setStatus("error");
     }
   }
 
-  if (status === "success") {
+  if (status === "success" || status === "fallback") {
+    const sent = status === "success";
     return (
-      <div className="rounded-3xl border border-teal/30 bg-teal/10 p-8 text-center">
+      <div role="status" className="rounded-3xl border border-teal/30 bg-teal/10 p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-teal" aria-hidden="true" />
-        <h2 className="mt-4 font-display text-xl font-semibold text-ink">{dict.successTitle}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-mist">{dict.successText}</p>
+        <h2 className="mt-4 font-display text-xl font-semibold text-ink">{sent ? dict.successTitle : dict.fallbackTitle}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink/75 [overflow-wrap:anywhere]">
+          {sent ? dict.successText.replace("{email}", email) : dict.fallbackText}
+        </p>
       </div>
     );
   }
@@ -143,34 +196,46 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
         <label htmlFor="trial-industry" className="mb-1.5 block text-sm font-medium text-ink">
           {dict.industryLabel}
         </label>
-        <select id="trial-industry" name="industry" className={inputClass} defaultValue="">
+        <select id="trial-industry" name="industry"
+          className={inputClass}
+          defaultValue=""
+          aria-invalid={Boolean(errors.industry)}
+          aria-describedby={errors.industry ? "trial-industry-error" : undefined}
+        >
           <option value="" disabled>
             {dict.industryPlaceholder}
           </option>
-          {dict.industries.map((label) => (
-            <option key={label} value={label}>
-              {label}
+          {industries.map((industry) => (
+            <option key={industry.value} value={industry.value}>
+              {industry[locale]}
             </option>
           ))}
         </select>
+        {errors.industry && (
+          <p id="trial-industry-error" className="mt-1.5 text-xs text-red-600">
+            {errors.industry}
+          </p>
+        )}
+      </div>
+
+      {/* Spamfalle: für Menschen unsichtbar, nur Bots füllen das Feld aus. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="trial-website">Website</label>
+        <input id="trial-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="space-y-3 rounded-2xl border border-ink/10 bg-white p-4 text-sm text-ink/80">
         <label className="flex items-start gap-3">
           <input name="privacyAcknowledged" type="checkbox" className="mt-1 h-4 w-4 accent-violet" />
           <span>
-            {locale === "de"
-              ? "Ich habe die Datenschutzerklärung zur Kenntnis genommen."
-              : "I have read and acknowledged the privacy policy."}
+            {dict.privacyLabel}
           </span>
         </label>
         {errors.privacyAcknowledged && <p className="text-xs text-red-600">{errors.privacyAcknowledged}</p>}
       </div>
 
       <p className="rounded-xl bg-teal/10 px-4 py-3 text-xs leading-relaxed text-ink/70">
-        {locale === "de"
-          ? "Mit dem Absenden stellst du eine unverbindliche Anfrage. Es entstehen noch kein Konto, keine Testphase, kein Abonnement und kein Anspruch auf Freischaltung. Nach einem persönlichen Gespräch und deiner gesonderten rechtlichen Bestätigung entscheidet GentleBook über die manuelle Freigabe."
-          : "Submitting this form is a non-binding request. It does not create an account, start a trial or subscription, or establish a right to activation. After a personal conversation and separate legal confirmation, GentleBook decides whether to activate access manually."}
+        {dict.hint}
       </p>
 
       <button
@@ -185,7 +250,6 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
       </button>
 
       <p id="trial-form-status" className="text-center text-xs leading-relaxed text-mist">
-        {locale === "de" ? "Wir verwenden deine Angaben ausschließlich zur Bearbeitung deiner Anfrage, zur Terminvereinbarung und zur Vorbereitung eines möglichen Testzugangs. " : "We use your details solely to process your request, arrange a meeting and prepare a possible trial account. "}
         {dict.privacyHint}{" "}
         <a href={localizedPath(locale, siteConfig.routes.privacy)} className="underline hover:text-ink">
           {dict.privacyLink}
@@ -194,7 +258,7 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
 
       {status === "error" && (
         <p role="alert" className="text-center text-xs text-red-600">
-          {dict.errorGeneric}
+          {errorMessage}
         </p>
       )}
     </form>

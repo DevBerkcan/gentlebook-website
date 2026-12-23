@@ -80,8 +80,8 @@ export const seoPages: Record<SeoPage, Record<Locale, SeoText>> = {
     en: { title: "Book a personal demo of the studio software", description: "Get to know GentleBook in a short personal conversation: calendar, booking page, client card and the features for your industry." },
   },
   register: {
-    de: { title: "Buchungssystem 14 Tage kostenlos testen", description: "GentleBook 14 Tage kostenlos testen, ohne Kreditkarte und ohne automatische Verlängerung. Testzugang anfragen, wir richten ihn persönlich mit dir ein." },
-    en: { title: "Try the booking system free for 14 days", description: "Try GentleBook free for 14 days, no credit card and no automatic renewal. Request access and we set it up with you personally." },
+    de: { title: "Buchungssystem 14 Tage kostenlos testen", description: "GentleBook 14 Tage kostenlos testen, ohne Kreditkarte und ohne automatische Verlängerung. Eintragen, E-Mail bestätigen und sofort loslegen." },
+    en: { title: "Try the booking system free for 14 days", description: "Try GentleBook free for 14 days, no credit card and no automatic renewal. Sign up, confirm your email and get started right away." },
   },
   about: {
     de: {

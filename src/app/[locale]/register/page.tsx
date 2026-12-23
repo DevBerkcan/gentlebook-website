@@ -46,7 +46,7 @@ export default async function RegisterPage({
           </div>
 
           <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-soft sm:p-8">
-            <TrialForm dict={{ ...t.form, industries: dict.industryOptions }} locale={locale} />
+            <TrialForm dict={t.form} locale={locale} />
           </div>
         </div>
       </div>

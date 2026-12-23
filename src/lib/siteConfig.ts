@@ -15,6 +15,12 @@ export const SITE_URL = (
   "https://gentlebook.de"
 ).replace(/\/$/, "");
 
+/** API der App: Das Testformular legt hier das Buchungssystem an. */
+export const TRIAL_SIGNUP_URL = `${(
+  process.env.NEXT_PUBLIC_GENTLEBOOK_API_URL ??
+  "https://gentlebook.runasp.net/api"
+).replace(/\/$/, "")}/public/trial-signup`;
+
 export const siteConfig = {
   name: "GentleBook",
   parentCompany: "GentleGroup",
