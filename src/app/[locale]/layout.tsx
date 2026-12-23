@@ -57,7 +57,9 @@ export async function generateMetadata({
     },
     // Bestätigungscodes aus Google Search Console und Bing Webmaster Tools
     verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION,
+      // The Search Console token is public in the site's HTML metadata.
+      // Preserve any existing verification configured through Vercel.
+      google: Array.from(new Set([process.env.GOOGLE_SITE_VERIFICATION, "ujRMAUnmAQ4kNJADQwVWWmz8U8zaCaBRp6yosM6z4lA"].filter((value): value is string => Boolean(value)))),
       other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
     },
     robots: {
