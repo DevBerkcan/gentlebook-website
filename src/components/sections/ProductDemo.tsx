@@ -103,7 +103,7 @@ export default function ProductDemo({ dict, locale, index }: { dict: Dictionary;
                   </span>
                   <span>
                     <span className="block font-display text-base font-medium text-ink">{dict.showcase.mock.salonName}</span>
-                    <span className="block text-[11px] text-mist">studio-mila.gentlebook.app</span>
+                    <span className="block text-[11px] text-mist">app.gentlebook.de/booking/studio-mila</span>
                   </span>
                 </div>
 

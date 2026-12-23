@@ -6,7 +6,13 @@
 
 const externalAppUrl = (
   process.env.NEXT_PUBLIC_GENTLEBOOK_APP_URL ??
-  "https://app.gentlebook.app"
+  "https://app.gentlebook.de"
+).replace(/\/$/, "");
+
+/** Öffentliche Domain der Marketing-Website (Canonical, Sitemap, Robots, JSON-LD). */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://gentlebook.de"
 ).replace(/\/$/, "");
 
 export const siteConfig = {

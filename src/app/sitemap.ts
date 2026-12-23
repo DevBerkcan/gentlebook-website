@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blog";
+import { SITE_URL } from "@/lib/siteConfig";
 
 // TODO vor Launch: finale Domain eintragen
-const BASE_URL = "https://gentlebook.app";
+const BASE_URL = SITE_URL;
 
 // Marketingseiten, die es in DE + EN gibt.
 const bilingualPaths = [

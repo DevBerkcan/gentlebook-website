@@ -103,38 +103,24 @@ export default function Pricing({ dict, locale, index }: { dict: Dictionary; loc
                   </p>
 
                   <div className="relative mt-8 overflow-hidden">
-                    {plan.id === "business" ? (
-                      <p className="font-display text-3xl font-medium tracking-tight">
-                        {locale === "de" ? "Preis auf Anfrage" : "Custom pricing"}
-                      </p>
-                    ) : (
-                      <p className="flex items-baseline gap-1.5">
-                        <span key={`${plan.id}-${yearly}`} className="inline-block animate-price-in font-display text-6xl font-medium tracking-tight tabular-nums">
-                          {priceFormatter.format(price)}
-                          <span className="ml-1 text-3xl">€</span>
-                        </span>
-                        <span className={cn("text-sm", highlighted ? "text-white/60" : "text-mist")}>
-                          {plan.id === "trial" ? t.trialDuration : t.perMonth}
-                        </span>
-                      </p>
-                    )}
+                    <p className="flex items-baseline gap-1.5">
+                      <span key={`${plan.id}-${yearly}`} className="inline-block animate-price-in whitespace-nowrap font-display text-6xl font-medium tracking-tight tabular-nums">
+                        {priceFormatter.format(price)}
+                        <span className="ml-1 text-3xl">€</span>
+                      </span>
+                      <span className={cn("text-sm", highlighted ? "text-white/60" : "text-mist")}>
+                        {plan.id === "trial" ? t.trialDuration : t.perMonth}
+                      </span>
+                    </p>
                   </div>
                   <p className={cn("relative mt-2 min-h-5 text-xs", highlighted ? "text-white/50" : "text-mist")}>
                     {plan.id === "trial"
                       ? locale === "de" ? "Ohne Zahlungsmethode" : "No payment method"
-                      : plan.id === "business"
-                        ? locale === "de" ? "Individuell nach Teamgröße & Anforderungen" : "Custom, based on team size & needs"
-                        : yearly
+                      : yearly
                           ? `${t.billedYearly} · ${priceFormatter.format(annualPrice)} €/${locale === "de" ? "Jahr" : "year"}`
                           : locale === "de" ? "Monatlich im Voraus" : "Billed monthly in advance"}
                   </p>
-                  {plan.id === "business" ? (
-                    <p className={cn("relative mt-2 text-xs leading-relaxed", highlighted ? "text-white/60" : "text-mist")}>
-                      {locale === "de"
-                        ? "Nach deiner Anfrage: persönliches Angebot mit Monats- und Jahrespreis, danach jederzeit zum Periodenende kündbar."
-                        : "After your request: a personal offer with monthly and annual pricing, then cancellable at the end of any billing period."}
-                    </p>
-                  ) : plan.id !== "trial" && (
+                  {plan.id !== "trial" && (
                     <p className={cn("relative mt-2 text-xs leading-relaxed", highlighted ? "text-white/60" : "text-mist")}>
                       {locale === "de"
                         ? `${yearly ? "Jährlich" : "Monatlich"} zum Periodenende kündbar · Keine Einrichtungsgebühr · Keine Provision pro Buchung · Gemäß § 19 UStG kein Umsatzsteuerausweis`

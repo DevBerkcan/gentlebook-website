@@ -93,7 +93,7 @@ export default function HeroCalendar({ dict, locale }: { dict: Dictionary; local
             <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           </span>
           <span className="min-w-0 flex-1 truncate rounded-full bg-white px-3 py-1 text-[11px] text-mist ring-1 ring-ink/[0.06]">
-            studio-mila.gentlebook.app/admin
+            app.gentlebook.de/admin
           </span>
           <span className="hidden items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] text-mist ring-1 ring-ink/[0.06] md:flex">
             <Search className="h-3 w-3" aria-hidden="true" />

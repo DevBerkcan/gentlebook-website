@@ -408,6 +408,7 @@ const de = {
           "Digitale Anamnesebögen (branchenabhängig)",
           "Echte KI-Erklärungen im Service-Finder",
           "KI-Vorschläge für Mitarbeiterprofile",
+          "Monatliches KI-Kontingent inklusive (erweiterbar)",
           "Mehrstandort-Verwaltung mit delegierten Rollen",
           "Dedizierter Account Manager",
           "SLA-Garantie",
@@ -466,6 +467,10 @@ const de = {
       {
         q: "Nimmt GentleBook eine Provision auf meine Buchungen?",
         a: "Nein. Du zahlst den festen Preis deines gewählten Monats- oder Jahresabos — unabhängig davon, wie viele Termine über deine Buchungsseite eingehen. Es gibt keine Provision pro Buchung.",
+      },
+      {
+        q: "Sind die KI-Funktionen unbegrenzt nutzbar?",
+        a: "Die KI-Funktionen im Agency-Plan nutzen ein monatliches KI-Kontingent, das für den normalen Studioalltag großzügig bemessen ist und sich zu Beginn jedes Monats erneuert. Bei 80 % Verbrauch bekommst du eine E-Mail. Ist das Kontingent aufgebraucht, laufen Service-Finder und Chat automatisch ohne KI weiter — deine Kund:innen bekommen weiterhin passende Vorschläge, nur ohne KI-Formulierung. Mehr Kontingent kannst du jederzeit bei uns anfragen.",
       },
       {
         q: "Was passiert nach der 14-tägigen Testphase?",
@@ -1088,6 +1093,7 @@ const en: typeof de = {
           "Digital intake forms (industry-dependent)",
           "Real AI explanations in the Service Finder",
           "AI suggestions for staff profiles",
+          "Monthly AI allowance included (expandable)",
           "Multi-location management with delegated roles",
           "Dedicated account manager",
           "SLA guarantee",
@@ -1146,6 +1152,10 @@ const en: typeof de = {
       {
         q: "Does GentleBook take a commission on my bookings?",
         a: "No. You pay the fixed price of your selected monthly or annual subscription — no matter how many appointments come in through your booking page. There's no commission per booking.",
+      },
+      {
+        q: "Can I use the AI features without limits?",
+        a: "The AI features in the Agency plan use a monthly AI allowance that is generous for everyday studio use and renews at the start of each month. You'll get an email at 80% usage. If the allowance runs out, the Service Finder and chat keep working automatically without AI — your customers still get matching suggestions, just without the AI wording. You can request more allowance from us at any time.",
       },
       {
         q: "What happens after the 14-day trial?",

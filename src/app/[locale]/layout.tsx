@@ -13,9 +13,7 @@ import CookieConsent from "@/components/layout/CookieConsent";
 import ContactModal from "@/components/layout/ContactModal";
 import AccessibilityTool from "@/components/layout/AccessibilityTool";
 import { JsonLd } from "@/components/seo/JsonLd";
-
-// TODO vor Launch: finale Domain eintragen
-const SITE_URL = "https://gentlebook.app";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
