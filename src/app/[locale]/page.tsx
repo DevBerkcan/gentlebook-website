@@ -1,6 +1,8 @@
-import { isLocale, type Locale } from "@/lib/locales";
+import type { Metadata } from "next";
+import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 import { pricing } from "@/lib/pricing";
+import { siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import SheetReveal from "@/components/effects/SheetReveal";
 import Hero from "@/components/sections/Hero";
@@ -9,8 +11,8 @@ import Pain from "@/components/sections/Pain";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Showcase from "@/components/sections/Showcase";
 import ProductVideo from "@/components/sections/ProductVideo";
-import BeforeAfter from "@/components/sections/BeforeAfter";
 import Features from "@/components/sections/Features";
+import WalletSection from "@/components/sections/WalletSection";
 import Industries from "@/components/sections/Industries";
 import ProductDemo from "@/components/sections/ProductDemo";
 import ObjectionSection from "@/components/sections/ObjectionSection";
@@ -19,6 +21,17 @@ import SocialProof from "@/components/sections/SocialProof";
 import Pricing from "@/components/sections/Pricing";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
+
+// Canonical/hreflang nur hier: im Layout gesetzt, würden alle Unterseiten auf die Startseite zeigen.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    alternates: {
+      canonical: localizedPath(locale === "en" ? "en" : "de"),
+      languages: { de: "/", en: "/en", "x-default": "/" },
+    },
+  };
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: localeParam } = await params;
@@ -64,9 +77,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <SheetReveal>
         <Showcase dict={dict} index="02" />
         <HowItWorks dict={dict} locale={locale} index="03" />
-        <Features dict={dict} index="04" />
-        <ProductDemo dict={dict} locale={locale} index="05" />
-        <BeforeAfter dict={dict} index="06" />
+        <Features dict={dict} index="04" allHref={`${localizedPath(locale, siteConfig.routes.features)}#alle-funktionen`} />
+        <WalletSection dict={dict} index="05" />
+        <ProductDemo dict={dict} locale={locale} index="06" />
         <Industries dict={dict} index="07" />
         <ProductVideo dict={dict} index="08" />
         <ComparisonTable dict={dict} locale={locale} index="09" />

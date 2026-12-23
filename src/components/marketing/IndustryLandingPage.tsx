@@ -1,29 +1,49 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import { ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import PlanBadge from "@/components/marketing/PlanBadge";
+import WalletCard from "@/components/marketing/WalletCard";
 import Button from "@/components/ui/Button";
+import type { MinPlan } from "@/content/featureCatalog";
+import { getLandingPage } from "@/content/landingPages";
+import { getDictionary } from "@/lib/dictionaries";
 import { siteConfig, SITE_URL } from "@/lib/siteConfig";
 
 export type IndustryContent = {
+  /** "topic" = Funktionsseite (z. B. Kundenkarte), sonst Branchenseite */
+  kind?: "industry" | "topic";
   slug: string;
   industryLabel: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;
   intro: string;
+  /** Überschriften nur bei Funktionsseiten nötig, sonst aus industryLabel gebildet */
+  painHeading?: string;
   painPoints: { title: string; text: string }[];
   fitHeading: string;
   fitText: string;
   fitPoints: string[];
   featuresHeading: string;
-  features: { title: string; text: string }[];
+  features: { title: string; text: string; plan?: MinPlan }[];
+  faqHeading?: string;
   faq: { q: string; a: string }[];
   ctaHeading: string;
   ctaText: string;
+  notice?: string;
+  showWalletCard?: boolean;
+  /** Slugs verwandter Landingpages */
+  related?: string[];
 };
 
 export function IndustryLandingPage({ content }: { content: IndustryContent }) {
+  const dict = getDictionary("de");
+  const isTopic = content.kind === "topic";
+  const parent = isTopic
+    ? { href: siteConfig.routes.features, label: dict.nav.features, back: "Alle Funktionen" }
+    : { href: siteConfig.routes.industries, label: dict.nav.industries, back: "Alle Branchen" };
+  const related = (content.related ?? []).flatMap((slug) => getLandingPage(slug) ?? []);
+
   return (
     <div className="pb-24 pt-32 sm:pt-40">
       <JsonLd
@@ -32,7 +52,7 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "GentleBook", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Für wen?", item: `${SITE_URL}/industries` },
+            { "@type": "ListItem", position: 2, name: parent.label, item: `${SITE_URL}${parent.href}` },
             { "@type": "ListItem", position: 3, name: content.industryLabel },
           ],
         }}
@@ -59,8 +79,8 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
             </li>
             <li className="flex items-center gap-1.5">
               <ChevronRight className="h-3 w-3" aria-hidden="true" />
-              <Link href="/industries" className="transition-colors hover:text-ink">
-                Für wen?
+              <Link href={parent.href} className="transition-colors hover:text-ink">
+                {parent.label}
               </Link>
             </li>
             <li className="flex items-center gap-1.5">
@@ -73,15 +93,17 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
         </nav>
 
         <Link
-          href="/industries"
+          href={parent.href}
           className="inline-flex items-center gap-2 text-sm font-medium text-ink/60 transition-colors hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Alle Branchen
+          {parent.back}
         </Link>
 
+        <div className={content.showWalletCard ? "grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16" : undefined}>
+          <div>
         <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gradient-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-violet">
-          Online-Buchungssystem für {content.industryLabel}
+          {isTopic ? content.industryLabel : `Online-Buchungssystem für ${content.industryLabel}`}
         </span>
         <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-tight text-ink">
           {content.h1}
@@ -97,12 +119,15 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
             Persönliche Demo buchen
           </Button>
         </div>
+          </div>
+          {content.showWalletCard && <WalletCard card={dict.wallet.card} />}
+        </div>
       </div>
 
       {/* Branchenspezifische Herausforderungen */}
       <div className="u-container mt-16">
         <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-          Typische Herausforderungen bei {content.industryLabel}
+          {content.painHeading ?? `Typische Herausforderungen bei ${content.industryLabel}`}
         </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {content.painPoints.map((point) => (
@@ -142,6 +167,7 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
             <div key={f.title} className="rounded-3xl border border-ink/5 bg-white p-6 shadow-soft">
               <h3 className="text-base font-semibold text-ink">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{f.text}</p>
+              {f.plan && <PlanBadge plan={f.plan} labels={dict.featureOverview} className="mt-4" />}
             </div>
           ))}
         </div>
@@ -150,7 +176,7 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
       {/* Branchen-FAQ */}
       <div className="u-container mt-16">
         <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-          Häufige Fragen von {content.industryLabel}
+          {content.faqHeading ?? `Häufige Fragen von ${content.industryLabel}`}
         </h2>
         <div className="mt-8 space-y-4">
           {content.faq.map((item) => (
@@ -161,6 +187,23 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
           ))}
         </div>
       </div>
+
+      {/* Verwandte Seiten */}
+      {related.length > 0 && (
+        <nav aria-label="Verwandte Themen" className="u-container mt-16">
+          <h2 className="font-display text-xl font-semibold text-ink">Das könnte dich auch interessieren</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+            {related.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/${page.slug}`} className="inline-flex items-center gap-2 font-medium text-violet hover:underline">
+                  {page.kind === "topic" ? page.industryLabel : `Buchungssystem für ${page.industryLabel}`}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* CTA */}
       <div className="u-container mt-16">
@@ -174,6 +217,7 @@ export function IndustryLandingPage({ content }: { content: IndustryContent }) {
             </Button>
           </div>
         </div>
+        {content.notice && <p className="mt-6 text-xs text-mist">{content.notice}</p>}
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import FooterWordmark from "@/components/layout/FooterWordmark";
 import { localizedPath, type Locale } from "@/lib/locales";
 import type { Dictionary } from "@/lib/dictionaries";
 import { siteConfig } from "@/lib/siteConfig";
+import { topicPages } from "@/content/landingPages";
 
 const linkClass =
   "group relative inline-block text-sm text-white/55 transition-colors duration-300 hover:text-white";
@@ -19,6 +20,8 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { href: p(siteConfig.routes.pricing), label: dict.nav.pricing },
     { href: p(siteConfig.routes.industries), label: dict.nav.industries },
     { href: p(siteConfig.routes.howItWorks), label: dict.nav.howItWorks },
+    // Funktionsseiten gibt es nur auf Deutsch
+    ...(locale === "de" ? topicPages.map((page) => ({ href: `/${page.slug}`, label: page.industryLabel })) : []),
   ];
 
   const helpLinks = [

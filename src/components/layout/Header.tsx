@@ -20,7 +20,16 @@ function isOverDarkSection() {
   });
 }
 
-export default function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export default function Header({
+  locale,
+  dict,
+  germanOnlyPaths,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  /** Pfade ohne englisches Pendant: der Umschalter führt dort auf die englische Startseite */
+  germanOnlyPaths: string[];
+}) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -80,9 +89,9 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
   const mobileMenuId = "mobile-navigation";
 
   // Aktuellen Pfad in die andere Sprache übersetzen
-  const pathWithoutLocale =
-    locale === "en" ? pathname.replace(/^\/en/, "") || "/" : pathname;
-  const switchHref = localizedPath(otherLocale, pathWithoutLocale);
+  // (beim Prerendern liefert usePathname den internen Pfad mit /de-Präfix)
+  const pathWithoutLocale = pathname.replace(/^\/(de|en)(?=\/|$)/, "") || "/";
+  const switchHref = localizedPath(otherLocale, germanOnlyPaths.includes(pathWithoutLocale) ? "/" : pathWithoutLocale);
 
   const nav = [
     { href: localizedPath(locale, siteConfig.routes.features), label: dict.nav.features },

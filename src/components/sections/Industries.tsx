@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { Scissors, Brush, Hand, Flower2, HeartPulse, PenTool, Activity } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { gsap, DESKTOP_MOTION } from "@/lib/gsap";
@@ -98,7 +99,14 @@ export default function Industries({ dict, index }: { dict: Dictionary; index?: 
                   </span>
                 </div>
                 <h3 className="relative mt-auto font-display text-[1.85rem] font-medium leading-tight tracking-tight text-ink transition-colors duration-700 group-hover:text-white">
-                  {item.title}
+                  {item.href ? (
+                    // Link deckt per ::after die ganze Karte ab
+                    <Link href={item.href} className="after:absolute after:-inset-x-7 after:-bottom-60 after:-top-80">
+                      {item.title}
+                    </Link>
+                  ) : (
+                    item.title
+                  )}
                 </h3>
                 <p className="relative mt-3 leading-relaxed text-mist transition-colors duration-700 group-hover:text-white/65">
                   {item.text}

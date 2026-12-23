@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import HowItWorks from "@/components/sections/HowItWorks";
+import BeforeAfter from "@/components/sections/BeforeAfter";
 import FinalCta from "@/components/sections/FinalCta";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
@@ -42,6 +43,7 @@ export default async function HowItWorksPage({
         </h1>
       </div>
       <HowItWorks dict={dict} locale={locale} />
+      <BeforeAfter dict={dict} />
       <FinalCta dict={dict} locale={locale} />
     </div>
   );

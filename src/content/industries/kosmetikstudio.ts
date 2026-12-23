@@ -5,10 +5,10 @@ export const kosmetikstudioContent: IndustryContent = {
   industryLabel: "Kosmetik- & Beautystudios",
   metaTitle: "Online-Buchungssystem für Kosmetikstudios | GentleBook",
   metaDescription:
-    "GentleBook ist die Online-Terminbuchung für Kosmetik- und Beautystudios: Behandlungen und Folgetermine planen, Kundenhistorie führen, automatische Erinnerungen. 14 Tage kostenlos testen.",
+    "Studio-Software für Kosmetik- und Beautystudios: Online-Buchung, Behandlungspakete, NiSV-Dokumentation und digitale Anamnesebögen. 14 Tage kostenlos testen.",
   h1: "Online-Terminbuchung für Kosmetik- & Beautystudios",
   intro:
-    "Erstberatung, Behandlung, Folgetermin: GentleBook bildet mehrstufige Behandlungsabläufe ab und lässt Kund:innen selbst den passenden Termin buchen.",
+    "Erstberatung, Behandlung, Folgetermin: GentleBook begleitet den ganzen Ablauf, von der Online-Buchung über die Anamnese bis zum Behandlungsprotokoll.",
   painPoints: [
     {
       title: "Behandlungen mit mehreren Folgeterminen",
@@ -29,34 +29,37 @@ export const kosmetikstudioContent: IndustryContent = {
   ],
   fitHeading: "Warum GentleBook zu Kosmetik- & Beautystudios passt",
   fitText:
-    "Leistungen mit eigener Dauer, eine zentrale Kundenverwaltung und automatische Erinnerungen helfen dabei, Behandlungsabläufe und Folgetermine im Blick zu behalten.",
+    "Kosmetikbehandlungen brauchen mehr als eine Uhrzeit: den richtigen Abstand, einen freien Raum und eine saubere Dokumentation.",
   fitPoints: [
-    "Leistungen mit eigener Dauer, eigenem Preis und eigener Beschreibung",
-    "Kundenverwaltung mit Historie und Notizen pro Kund:in",
-    "Automatische Erinnerungen vor dem Behandlungstermin",
+    "Mindestabstand zwischen Behandlungen, zum Beispiel 28 Tage bei Laser",
+    "Gesundheitsfragen vor der Buchung, mit Rücksprache statt Termin bei einem Ja",
+    "Räume und Geräte werden mitgeplant",
     "Warteliste für ausgebuchte Behandler:innen",
-    "Eigene, professionelle Buchungsseite passend zum Studio-Look",
-    "Zentrale Übersicht über Team, Termine und Auslastung",
+    "Automatische Pflegehinweise nach der Behandlung",
+    "Kundenakte mit Besuchshistorie und Notiz pro Termin",
   ],
   featuresHeading: "Relevante Funktionen für Kosmetikstudios",
   features: [
     {
-      title: "Kundenverwaltung",
-      text: "Historie, Notizen und Vorlieben pro Kund:in — für eine Beratung, die sich persönlich anfühlt.",
+      title: "NiSV-Dokumentation",
+      text: "Fachkunde, Gerätebuch, Beratungs- und Behandlungsprotokolle für Laser, IPL, HF, Ultraschall und EMS.",
+      plan: "professional",
     },
     {
-      title: "Warteliste",
-      text: "Wird ein Termin bei einer beliebten Behandlerin frei, rückt automatisch die Warteliste nach.",
+      title: "Behandlungspakete",
+      text: "Offene Sitzungen pro Kund:in und eine Liste aller Folgetermine, die noch fehlen.",
+      plan: "professional",
     },
     {
-      title: "Auslastungs-Statistiken",
-      text: "Sieh auf einen Blick, welche Behandlungen und Zeiten am besten laufen.",
+      title: "Digitale Anamnesebögen",
+      text: "Kund:innen füllen den Bogen vor dem Termin online aus. Vorlagen sind vorhanden.",
+      plan: "business",
     },
   ],
   faq: [
     {
       q: "Kann ich Behandlungen mit Folgeterminen abbilden?",
-      a: "Du legst jede Behandlung als eigene Leistung an. Folgetermine bucht die Kundschaft anschließend regulär über die Buchungsseite.",
+      a: "Ja. Ab dem Pro-Tarif legst du Behandlungspakete an, zum Beispiel sechs Laser-Sitzungen. GentleBook zählt die offenen Sitzungen und zeigt dir, wem noch ein Folgetermin fehlt.",
     },
     {
       q: "Kann ich mir Notizen zu Kund:innen und Behandlungen merken?",
@@ -69,4 +72,5 @@ export const kosmetikstudioContent: IndustryContent = {
   ],
   ctaHeading: "Bereit für einen Kalender, der zu deinem Studio passt?",
   ctaText: "Richte deine Buchungsseite ein und teste GentleBook 14 Tage kostenlos.",
+  related: ["nisv-dokumentation", "digitale-kundenkarte"],
 };

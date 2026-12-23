@@ -15,8 +15,8 @@ GentleBook korrekt einordnen und zitieren.
 - Aussagen sind **konsistent** zwischen Startseite, `/pricing`, `/faq` und den
   Branchenseiten (siehe `src/lib/dictionaries.ts` als einzige Textquelle für
   wiederkehrende Aussagen, `src/lib/pricing.ts` für Preise/Limits).
-- Keine Zahlen oder Behauptungen ohne Grundlage im Produkt. Offene Punkte sind
-  im Code als `TODO` markiert (siehe `faq.items` in `dictionaries.ts`).
+- Keine Zahlen oder Behauptungen ohne Grundlage im Produkt. Offene Punkte
+  gehören in ein Issue oder einen Code-Kommentar, nie in die sichtbaren Texte.
 
 ## Intention → Seite → Kernaussage
 
@@ -28,10 +28,18 @@ GentleBook korrekt einordnen und zitieren.
 | Wie reduziert man Terminausfälle? | `/features` (No-Show-Tracking, automatische E-Mails), `/blog/terminbuchung-digitalisieren-anleitung` | Automatische Bestätigungen und Erinnerungen sollen Termine im Bewusstsein halten; No-Show-Tracking zeigt wiederkehrende Ausfälle. |
 | Welches Buchungssystem eignet sich für Friseure? | `/buchungssystem-friseur` | Eigene, vertiefte Landingpage mit friseurspezifischen Herausforderungen, Funktionen und FAQ. |
 | Welches Buchungssystem eignet sich für Hundefriseure? | `/buchungssystem-hundefriseur` | Eigene, vertiefte Landingpage mit hundesalonspezifischen Herausforderungen (Termindauer je Fellart/Größe etc.). |
+| Buchungssystem für Barbershops mit Walk-ins | `/buchungssystem-barbershop` | Walk-in-Warteschlange mit Position und geschätzter Wartezeit neben festen Terminen. |
+| Buchungssystem für Nagelstudios | `/buchungssystem-nagelstudio` | Auffüll-Regel, Inspirationsfotos, Design-Kartei. |
+| Terminanfragen für Tattoostudios | `/buchungssystem-tattoostudio` | Anfrageformular mit Referenzbildern und Altersbestätigung. Keine Anzahlungen über GentleBook. |
+| Raumplanung im Massagestudio | `/buchungssystem-massage` | Team und Räume werden gemeinsam geplant, auch bei Partnermassagen. |
+| Terminsoftware für Physiotherapie | `/buchungssystem-physiotherapie` | Verordnungen mit Restzähler und Serienterminen. Keine Kassenabrechnung. |
+| Digitale Kundenkarte (Apple/Google Wallet) | `/digitale-kundenkarte` | Karte in allen Tarifen, Stempel und Gutscheine im Agency-Tarif. |
+| Digitale Stempelkarte | `/digitale-stempelkarte` | Wahrgenommene Termine zählen automatisch, Belohnung als Gutschein. Agency-Tarif. |
+| NiSV-Dokumentation | `/nisv-dokumentation` | Fachkunde, Gerätebuch, Protokolle. Ab Pro, keine Rechtsberatung. |
 | Wie digitalisiere ich meine Terminplanung? | `/blog/terminbuchung-digitalisieren-anleitung` | Schritt-für-Schritt-Anleitung (Bestandsaufnahme → Einrichtung → Veröffentlichung → Nachtragen → Testen). |
 | Online-Buchungssystem mit Mitarbeiterverwaltung | `/features` (Team & Kalender), `/pricing` (Mitarbeiter-Limits je Plan) | „Eigene Kalender pro Mitarbeiter:in, mit Arbeitszeiten, Pausen und Abwesenheiten." |
 | Terminbuchungssoftware für lokale Dienstleister | `/industries`, `/` (Trust-Sektion) | „Für lokale Dienstleister entwickelt" als expliziter Trust-Punkt; Branchenkarten für Friseure, Kosmetik, Nagelstudio, Hundefriseur etc. |
-| Einfache Alternative zur telefonischen Terminbuchung | `/` (Pain-Sektion, BeforeAfter-Sektion, Vergleichstabelle) | Vorher/Nachher-Vergleich „Ohne GentleBook" vs. „Mit GentleBook" sowie Vergleichstabelle Telefon & Papier / Einfacher Kalender / GentleBook. |
+| Einfache Alternative zur telefonischen Terminbuchung | `/` (Pain-Sektion, Vergleichstabelle), `/how-it-works` (BeforeAfter-Sektion) | Vorher/Nachher-Vergleich „Ohne GentleBook" vs. „Mit GentleBook" sowie Vergleichstabelle Telefon & Papier / Einfacher Kalender / GentleBook. |
 
 ## Strukturierte Daten (siehe Code)
 

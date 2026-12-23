@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import "@/app/globals.css";
 import { fontBody, fontDisplay } from "@/lib/fonts";
 import { locales, isLocale, type Locale } from "@/lib/locales";
+import { blogPosts } from "@/content/blog";
+import { landingPages } from "@/content/landingPages";
 import { getDictionary } from "@/lib/dictionaries";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import ScrollProgress from "@/components/layout/ScrollProgress";
@@ -14,6 +16,11 @@ import ContactModal from "@/components/layout/ContactModal";
 import AccessibilityTool from "@/components/layout/AccessibilityTool";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/siteConfig";
+
+const germanOnlyPaths = [
+  ...landingPages.map((page) => `/${page.slug}`),
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
+];
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -35,21 +42,12 @@ export async function generateMetadata({
       template: "%s | GentleBook",
     },
     description: dict.meta.description,
-    alternates: {
-      canonical: locale === "de" ? "/" : "/en",
-      languages: {
-        de: "/",
-        en: "/en",
-        "x-default": "/",
-      },
-    },
     openGraph: {
       type: "website",
       locale: locale === "de" ? "de_DE" : "en_US",
       siteName: "GentleBook",
       title: dict.meta.title,
       description: dict.meta.description,
-      url: locale === "de" ? "/" : "/en",
     },
     twitter: {
       card: "summary_large_image",
@@ -115,7 +113,7 @@ export default async function LocaleLayout({
         </a>
         <ScrollProgress />
         <SmoothScroll>
-          <Header locale={locale} dict={dict} />
+          <Header locale={locale} dict={dict} germanOnlyPaths={germanOnlyPaths} />
           <main id="main-content" tabIndex={-1} className="pb-20 lg:pb-0">
             {children}
           </main>

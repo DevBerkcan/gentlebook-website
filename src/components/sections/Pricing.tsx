@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -90,7 +91,10 @@ export default function Pricing({ dict, locale, index }: { dict: Dictionary; loc
                 >
                   {highlighted && (
                     <>
-                      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-violet/40 blur-3xl" />
+                      {/* Clip-Ebene: sonst ragt der Schein mobil über den Seitenrand */}
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.85rem]">
+                        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-violet/40 blur-3xl" />
+                      </div>
                       <span className="absolute right-6 top-6 rounded-full bg-brand-gradient px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                         {t.popular}
                       </span>
@@ -163,6 +167,16 @@ export default function Pricing({ dict, locale, index }: { dict: Dictionary; loc
             );
           })}
         </div>
+
+        <p className="mt-10 text-center">
+          <Link
+            href={`${localizedPath(locale, siteConfig.routes.pricing)}#tarifvergleich`}
+            className="inline-flex items-center gap-2 font-semibold text-violet hover:underline"
+          >
+            {dict.planMatrix.linkLabel}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </p>
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-[1.75rem] border border-ink/[0.07] bg-ink/[0.07] sm:grid-cols-2 lg:grid-cols-4">
           {t.conditions.map((condition) => (

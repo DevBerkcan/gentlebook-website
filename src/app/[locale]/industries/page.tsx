@@ -6,6 +6,7 @@ import Industries from "@/components/sections/Industries";
 import FinalCta from "@/components/sections/FinalCta";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
+import { industryPages } from "@/content/landingPages";
 
 export async function generateMetadata({
   params,
@@ -20,15 +21,6 @@ export async function generateMetadata({
     description: dict.industries.text,
   };
 }
-
-// Detaillierte, eigenständige Landingpages existieren aktuell nur für diese drei
-// Branchen. Weitere folgen, sobald genug eigenständiger Inhalt vorliegt (siehe
-// Hinweis in der Aufgabenbeschreibung: keine nahezu identischen Doorway-Pages).
-const detailedGuides = [
-  { href: "/buchungssystem-friseur", label: "Friseure & Barbershops" },
-  { href: "/buchungssystem-hundefriseur", label: "Hundefriseure" },
-  { href: "/buchungssystem-kosmetikstudio", label: "Kosmetik- & Beautystudios" },
-];
 
 export default async function IndustriesPage({
   params,
@@ -65,13 +57,13 @@ export default async function IndustriesPage({
               vorbereitet:
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              {detailedGuides.map((guide) => (
+              {industryPages.map((page) => (
                 <Link
-                  key={guide.href}
-                  href={guide.href}
+                  key={page.slug}
+                  href={`/${page.slug}`}
                   className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-lavender/40 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-violet/40 hover:bg-brand-gradient-soft"
                 >
-                  {guide.label}
+                  {page.industryLabel}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               ))}

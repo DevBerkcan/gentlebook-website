@@ -2,10 +2,8 @@
  * ─────────────────────────────────────────────────────────────
  *  VERTRAUENS-SEKTION
  *  trustPoints sind bewusst qualitative, produktbezogene Aussagen —
- *  KEINE erfundenen Kennzahlen. Die Testimonial-Karten sind technisch
- *  vorbereitete, klar gekennzeichnete Platzhalter (kein Name, kein Zitat,
- *  kein Unternehmen) und müssen vor Launch durch echte, freigegebene
- *  Kundenstimmen ersetzt werden (siehe dictionaries.ts → socialProof).
+ *  KEINE erfundenen Kennzahlen. Kundenstimmen erscheinen automatisch, sobald
+ *  dictionaries.ts → socialProof.testimonials echte, freigegebene Einträge hat.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -17,6 +15,8 @@ import type { Dictionary } from "@/lib/dictionaries";
 const icons = [Sparkles, HeartHandshake, Shield, Puzzle, BadgeEuro];
 
 export default function SocialProof({ dict, index }: { dict: Dictionary; index?: string }) {
+  const testimonials = dict.socialProof.testimonials;
+
   return (
     <section
       data-nav-theme="dark"
@@ -49,35 +49,23 @@ export default function SocialProof({ dict, index }: { dict: Dictionary; index?:
           })}
         </div>
 
-        {/* Testimonial-Platzhalter — bewusst ohne erfundene Zitate */}
-        <Reveal delay={0.1} className="mt-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">{dict.socialProof.testimonialsHeading}</p>
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <figure
-                key={i}
-                className="flex min-h-[180px] flex-col justify-between rounded-[1.5rem] border border-dashed border-white/15 bg-white/[0.02] p-7"
-                aria-hidden="true"
-              >
-                <Quote className="h-7 w-7 text-white/20" />
-                <figcaption className="text-sm text-white/40">{dict.socialProof.testimonialsPlaceholder}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Logo-Leiste: Unternehmen, die auf GentleBook vertrauen (Platzhalter) */}
-        <Reveal delay={0.1} className="mt-12 flex flex-col items-start gap-5 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">{dict.socialProof.logosHeading}</p>
-            <p className="mt-1 text-xs text-white/35">{dict.socialProof.logosLabel}</p>
-          </div>
-          <div className="flex flex-wrap gap-3" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <span key={n} className="h-9 w-24 rounded-xl bg-white/[0.06]" />
-            ))}
-          </div>
-        </Reveal>
+        {/* Kundenstimmen: erst sichtbar, sobald echte, freigegebene Zitate vorliegen */}
+        {testimonials.length > 0 && (
+          <Reveal delay={0.1} className="mt-16">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">{dict.socialProof.testimonialsHeading}</p>
+            <div className="mt-6 grid gap-4 lg:grid-cols-3">
+              {testimonials.map((item) => (
+                <figure key={item.name} className="flex flex-col justify-between gap-6 rounded-[1.5rem] border border-white/15 bg-white/[0.04] p-7">
+                  <Quote className="h-7 w-7 text-white/20" aria-hidden="true" />
+                  <blockquote className="leading-relaxed text-white/80">{item.quote}</blockquote>
+                  <figcaption className="text-sm text-white/50">
+                    {item.name}, {item.studio}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );
