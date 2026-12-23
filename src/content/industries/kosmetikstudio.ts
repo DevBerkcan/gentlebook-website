@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const kosmetikstudioContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const kosmetikstudioContent: IndustryContent = {
   h1: "Online-Terminbuchung für Kosmetik- & Beautystudios",
   intro:
     "Erstberatung, Behandlung, Folgetermin: GentleBook begleitet den ganzen Ablauf, von der Online-Buchung über die Anamnese bis zum Behandlungsprotokoll.",
+  answer: {
+    q: "Welche Software eignet sich für Kosmetikstudios?",
+    a: `GentleBook ist eine Studio-Software für Kosmetikstudios mit Online-Buchung, Mindestabstand zwischen Behandlungen, Gesundheitsfragen und Raumplanung ab ${pricing.starter.monthly} € im Monat. Behandlungspakete und NiSV-Dokumentation gibt es ab dem Pro-Tarif, digitale Anamnesebögen im Agency-Tarif.`,
+  },
   painPoints: [
     {
       title: "Behandlungen mit mehreren Folgeterminen",

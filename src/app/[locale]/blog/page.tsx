@@ -1,25 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { blogPosts } from "@/content/blog";
+import type { Metadata } from "next";
+import { seoPages } from "@/content/seo";
+import { buildMetadata } from "@/lib/seo";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
+// Nur die deutsche Übersicht ist indexierbar, /en/blog enthält noch keine Artikel.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale: Locale = (await params).locale === "en" ? "en" : "de";
+  const { title, description } = seoPages.blog[locale];
   return {
-    title: dict.nav.blog,
-    description:
-      locale === "de"
-        ? "Praxisnahe Ratgeber rund um Online-Terminbuchung und digitale Terminorganisation."
-        : "Practical guides on online appointment booking and digital scheduling.",
+    ...buildMetadata({ locale, path: "/blog", title, description, bilingual: false }),
+    ...(locale === "en" && { robots: { index: false, follow: true } }),
   };
 }
 
@@ -42,7 +37,7 @@ export default async function BlogIndexPage({
           ]}
         />
         <h1 className="font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-tight text-ink">
-          {dict.nav.blog}
+          {locale === "de" ? "Ratgeber: Online-Terminbuchung für Salons und Studios" : dict.nav.blog}
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">
           {locale === "de"

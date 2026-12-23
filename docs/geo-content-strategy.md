@@ -1,6 +1,6 @@
 # GEO- / AEO-Contentstrategie für GentleBook
 
-Stand: 2026-01. Diese Datei dokumentiert, wie die Website-Inhalte auf typische
+Stand: 2026-12. Diese Datei dokumentiert, wie die Website-Inhalte auf typische
 Such- und Frageintentionen rund um Online-Terminbuchung einzahlen, und wo im
 Projekt die jeweilige Antwort tatsächlich steht. Ziel: Suchmaschinen und
 KI-Antwortsysteme (ChatGPT, Perplexity, Google AI Overviews, …) können
@@ -36,18 +36,24 @@ GentleBook korrekt einordnen und zitieren.
 | Digitale Kundenkarte (Apple/Google Wallet) | `/digitale-kundenkarte` | Karte in allen Tarifen, Stempel und Gutscheine im Agency-Tarif. |
 | Digitale Stempelkarte | `/digitale-stempelkarte` | Wahrgenommene Termine zählen automatisch, Belohnung als Gutschein. Agency-Tarif. |
 | NiSV-Dokumentation | `/nisv-dokumentation` | Fachkunde, Gerätebuch, Protokolle. Ab Pro, keine Rechtsberatung. |
+| Was ist GentleBook? | `/about`, `/faq`, `/llms.txt` | Definition, Faktenblatt und „Was GentleBook nicht macht“ aus `src/content/about.ts`. |
+| Was kostet ein Online-Buchungssystem? | `/blog/was-kostet-ein-online-buchungssystem`, `/pricing` | Preismodelle, Zusatzkosten, eigene Preise aus `lib/pricing.ts`. |
+| Buchungssystem ohne Provision | `/blog/buchungssystem-mit-oder-ohne-provision` | Marktplatz und Festpreis im Vergleich, ohne Namen von Wettbewerbern. |
+| No-Shows reduzieren | `/blog/no-shows-reduzieren` | Sieben Maßnahmen, keine erfundenen Statistiken. |
+| Buchungslink bei Instagram/Google | `/blog/buchungslink-instagram-google-einrichten` | Schritt-für-Schritt-Anleitung. |
 | Wie digitalisiere ich meine Terminplanung? | `/blog/terminbuchung-digitalisieren-anleitung` | Schritt-für-Schritt-Anleitung (Bestandsaufnahme → Einrichtung → Veröffentlichung → Nachtragen → Testen). |
 | Online-Buchungssystem mit Mitarbeiterverwaltung | `/features` (Team & Kalender), `/pricing` (Mitarbeiter-Limits je Plan) | „Eigene Kalender pro Mitarbeiter:in, mit Arbeitszeiten, Pausen und Abwesenheiten." |
 | Terminbuchungssoftware für lokale Dienstleister | `/industries`, `/` (Trust-Sektion) | „Für lokale Dienstleister entwickelt" als expliziter Trust-Punkt; Branchenkarten für Friseure, Kosmetik, Nagelstudio, Hundefriseur etc. |
 | Einfache Alternative zur telefonischen Terminbuchung | `/` (Pain-Sektion, Vergleichstabelle), `/how-it-works` (BeforeAfter-Sektion) | Vorher/Nachher-Vergleich „Ohne GentleBook" vs. „Mit GentleBook" sowie Vergleichstabelle Telefon & Papier / Einfacher Kalender / GentleBook. |
 
-## Strukturierte Daten (siehe Code)
+## Technik (siehe Code)
 
-- `Organization` + `WebSite` — sitewide in `src/app/[locale]/layout.tsx`
-- `SoftwareApplication` (inkl. Angebotsspanne aus `lib/pricing.ts`) — Startseite
-- `FAQPage` — Startseite, `/faq`, jede Branchenseite, jeder Blogartikel
-- `BreadcrumbList` — alle Unterseiten (`components/seo/Breadcrumbs.tsx`)
-- `Article` — Blogartikel (`components/marketing/BlogArticle.tsx`)
+- **Metadaten:** `src/content/seo.ts` (Texte) und `src/lib/seo.ts` (Canonical, hreflang, Open Graph). Neue Seiten immer über `pageMetadata`/`buildMetadata`.
+- **Schema:** `src/lib/schema.ts`. `Organization`, `WebSite` und `SoftwareApplication` haben feste `@id`s, auf die alle Seiten verweisen. Dazu `FAQPage`, `Article`, `BreadcrumbList`, `VideoObject`, `AboutPage`.
+- **Direkte Antworten:** Jede Landingpage hat ein Pflichtfeld `answer`, jeder Ratgeber ein `directAnswer`. Die Antwort muss ohne Kontext verständlich sein und „GentleBook“ nennen.
+- **KI:** `/llms.txt` und `/llms-full.txt` werden aus den Website-Inhalten erzeugt (`src/lib/llms.ts`). Ob KI-Anbieter sie auswerten, ist nicht belegt; entscheidend bleiben die Seiten selbst.
+- **robots.txt** erlaubt alle Crawler, auch KI-Bots. **Sitemap** enthält nur indexierbare Seiten.
+- Keine `aggregateRating`-Angaben, solange es keine echten Bewertungen gibt.
 
 `LocalBusiness`-Markup wurde bewusst NICHT implementiert, da GentleBook (das
 Softwareprodukt) kein physischer, adressierbarer Standort ist und keine

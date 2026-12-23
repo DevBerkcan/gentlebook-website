@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const tattoostudioContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const tattoostudioContent: IndustryContent = {
   h1: "Von der Motividee zum Termin, ohne DM-Chaos",
   intro:
     "Ein Tattoo beginnt selten mit einer Uhrzeit, sondern mit einer Idee. Bei GentleBook schicken Kund:innen dir alles Wichtige in einer Anfrage, und du entscheidest, wann daraus ein Termin wird.",
+  answer: {
+    q: "Welche Terminsoftware eignet sich für Tattoostudios?",
+    a: `GentleBook sammelt Tattoo-Anfragen mit Motividee, Körperstelle, Größe, Stil und Referenzbildern in einem Formular. Du antwortest mit Preisrahmen und Buchungslink. Altersabfrage und automatische Pflegehinweise sind ab ${pricing.starter.monthly} € im Monat dabei. Anzahlungen wickelt GentleBook nicht ab.`,
+  },
   painPoints: [
     {
       title: "Anfragen auf allen Kanälen",

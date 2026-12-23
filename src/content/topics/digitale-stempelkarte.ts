@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const digitaleStempelkarteContent: IndustryContent = {
@@ -10,6 +11,10 @@ export const digitaleStempelkarteContent: IndustryContent = {
   h1: "Die Stempelkarte, die sich selbst stempelt",
   intro:
     "Kein Papier, kein Stempel, kein Nachfragen an der Kasse. Jeder wahrgenommene Termin zählt automatisch, und wenn die Karte voll ist, stellt GentleBook die Belohnung aus.",
+  answer: {
+    q: "Wie funktioniert eine digitale Stempelkarte?",
+    a: `Eine digitale Stempelkarte zählt Besuche automatisch, ohne Papier und Stempel. Bei GentleBook zählt jeder wahrgenommene Termin. Ist die Karte voll, bekommt die Person per E-Mail einen Gutschein als Belohnung. Die Stempelkarte gehört zum Agency-Tarif für ${pricing.business.monthly} € im Monat.`,
+  },
   painHeading: "Was bei Papierkarten schiefgeht",
   painPoints: [
     { title: "Karte vergessen, Stempel weg", text: "„Kannst du mir das nachtragen?“ Das nächste Mal weiß es keiner mehr genau." },

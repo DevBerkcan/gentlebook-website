@@ -1,20 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 
-const BASE_URL = SITE_URL;
-
+/**
+ * Eine Regel für alle, KI-Crawler eingeschlossen (GPTBot, OAI-SearchBot, ClaudeBot,
+ * PerplexityBot, Google-Extended …): GentleBook soll in KI-Antworten vorkommen.
+ * Wer einzelne Bots ausschließen will, ergänzt eine Regel mit deren userAgent.
+ */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        // Login ist kein Marketing-Content (siehe robots-Meta auf /login) und
-        // API-Routen liefern keine indexierbaren Seiten. Platzhalter für
-        // künftige Dashboard-/App-Bereiche außerhalb dieses Marketing-Repos.
-        disallow: ["/login", "/en/login", "/api/", "/dashboard", "/app"],
-      },
-    ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    rules: [{ userAgent: "*", allow: "/", disallow: "/api/" }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -29,6 +29,8 @@ export const siteConfig = {
   // verlinkt "Anmelden" direkt dorthin statt auf eine eigene Login-Seite.
   externalAppUrl,
   externalLoginUrl: `${externalAppUrl}/admin/login`,
+  // Echte Profil-URLs eintragen: erscheinen dann im Footer und als sameAs im Schema.
+  social: { instagram: "", linkedin: "" },
   whatsappNumber: "491754701892",
   team: [
     {
@@ -53,6 +55,7 @@ export const siteConfig = {
     industries: "/industries",
     howItWorks: "/how-it-works",
     faq: "/faq",
+    about: "/about",
     blog: "/blog",
     contact: "/contact",
     login: "/login",

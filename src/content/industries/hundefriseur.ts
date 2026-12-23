@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const hundefriseurContent: IndustryContent = {
@@ -5,10 +6,14 @@ export const hundefriseurContent: IndustryContent = {
   industryLabel: "Hundefriseure",
   metaTitle: "Online-Buchungssystem für Hundefriseure | GentleBook",
   metaDescription:
-    "GentleBook ist die Online-Terminbuchung für Hundesalons: Termine mit individueller Dauer je Fellart und Größe, Kundenverwaltung mit Notizfeld, automatische Erinnerungen. 14 Tage kostenlos testen.",
+    "Online-Terminbuchung für Hundesalons: Dauer je nach Fell und Größe, Kundenverwaltung mit Notizen, automatische Erinnerungen. 14 Tage kostenlos testen.",
   h1: "Online-Terminbuchung für Hundefriseure & Hundesalons",
   intro:
     "Fellart, Größe und Verhalten des Hundes entscheiden über die Termindauer. GentleBook hilft dir, das im Kalender abzubilden — und Kund:innen buchen den passenden Slot selbst.",
+  answer: {
+    q: "Welches Buchungssystem eignet sich für Hundefriseure?",
+    a: `GentleBook ist ein Online-Buchungssystem, das auch Hundesalons nutzen können. Du legst Leistungen mit eigener Dauer und eigenem Preis an, zum Beispiel nach Größe oder Felltyp, und Kund:innen buchen freie Zeiten selbst. Bestätigungen und Erinnerungen gehen automatisch per E-Mail raus. Der Einstieg kostet ${pricing.starter.monthly} € im Monat.`,
+  },
   painPoints: [
     {
       title: "Stark schwankende Termindauer",

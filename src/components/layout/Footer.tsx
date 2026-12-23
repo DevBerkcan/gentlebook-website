@@ -15,6 +15,10 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
   const otherLocale: Locale = locale === "de" ? "en" : "de";
   const p = (path: string) => localizedPath(locale, path);
 
+  const hasSocial = Object.values(siteConfig.social).some(Boolean);
+  const socialClass =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink";
+
   const productLinks = [
     { href: p(siteConfig.routes.features), label: dict.nav.features },
     { href: p(siteConfig.routes.pricing), label: dict.nav.pricing },
@@ -26,6 +30,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
 
   const helpLinks = [
     { href: p(siteConfig.routes.faq), label: dict.nav.faq },
+    { href: p(siteConfig.routes.about), label: dict.footer.about },
     { href: p(siteConfig.routes.blog), label: dict.nav.blog },
     { href: p(siteConfig.routes.contact), label: dict.footer.contact },
   ];
@@ -112,31 +117,26 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           </nav>
 
           <div>
-            <h2 className={heading}>{dict.footer.social}</h2>
-            <div className="mt-5 flex items-center gap-3">
-              {/* Social-Links: Platzhalter — URLs beim Launch eintragen */}
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink"
-              >
-                <Instagram className="h-[18px] w-[18px]" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink"
-              >
-                <Linkedin className="h-[18px] w-[18px]" />
-              </a>
-            </div>
+            {hasSocial && (
+              <>
+                <h2 className={heading}>{dict.footer.social}</h2>
+                <div className="mb-6 mt-5 flex items-center gap-3">
+                  {siteConfig.social.instagram && (
+                    <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={socialClass}>
+                      <Instagram className="h-[18px] w-[18px]" />
+                    </a>
+                  )}
+                  {siteConfig.social.linkedin && (
+                    <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
+                      <Linkedin className="h-[18px] w-[18px]" />
+                    </a>
+                  )}
+                </div>
+              </>
+            )}
             <Link
               href={localizedPath(otherLocale, "/")}
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:border-white/40 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:border-white/40 hover:text-white"
             >
               <Globe className="h-4 w-4" aria-hidden="true" />
               {otherLocale === "de" ? "Deutsch" : "English"}

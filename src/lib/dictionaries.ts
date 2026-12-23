@@ -10,7 +10,7 @@ const de = {
   meta: {
     title: "GentleBook — Studio-Software mit Online-Terminbuchung",
     description:
-      "Online-Terminbuchung, Kundenverwaltung, digitale Kundenkarten und Mitarbeiterplanung in einer Software für Salons, Studios und Praxen. Ohne Buchungsprovision. 14 Tage kostenlos testen.",
+      "Online-Terminbuchung, Kundenkarten und Mitarbeiterplanung in einer Software für Salons, Studios und Praxen. Ohne Buchungsprovision. 14 Tage kostenlos testen.",
     ogAlt: "GentleBook — Studio-Software mit Online-Terminbuchung",
   },
   nav: {
@@ -473,6 +473,11 @@ const de = {
     title: "Die häufigsten Fragen — ehrlich beantwortet.",
     items: [
       {
+        home: true,
+        q: "Was ist GentleBook?",
+        a: `GentleBook ist eine webbasierte Studio-Software mit Online-Terminbuchung für Salons, Studios und Praxen. Kund:innen buchen rund um die Uhr selbst, du verwaltest Kalender, Team, Räume und Kundendaten an einem Ort. Der Einstieg kostet ${pricing.starter.monthly} € im Monat, ohne Provision auf Buchungen.`,
+      },
+      {
         q: "Was ist ein Online-Buchungssystem?",
         a: "Ein Online-Buchungssystem ist eine Software, über die Kund:innen Termine selbstständig über eine Webseite buchen — ohne Anruf. Das Unternehmen verwaltet dabei Leistungen, Mitarbeiter:innen und Verfügbarkeiten zentral an einem Ort, GentleBook bestätigt und erinnert automatisch per E-Mail.",
       },
@@ -557,6 +562,7 @@ const de = {
     product: "Produkt",
     help: "Hilfe",
     legal: "Rechtliches",
+    about: "Über GentleBook",
     social: "Social",
     imprint: "Impressum",
     privacy: "Datenschutz",
@@ -1220,6 +1226,11 @@ const en: typeof de = {
     title: "The most common questions — answered honestly.",
     items: [
       {
+        home: true,
+        q: "What is GentleBook?",
+        a: `GentleBook is web-based studio software with online booking for salons, studios and practices. Clients book around the clock, you manage calendar, staff, rooms and client data in one place. Plans start at €${pricing.starter.monthly} per month with no commission on bookings.`,
+      },
+      {
         q: "What is an online booking system?",
         a: "An online booking system is software that lets clients schedule appointments themselves through a website — no phone call needed. The business manages services, staff and availability in one place, and GentleBook confirms and reminds automatically by email.",
       },
@@ -1304,6 +1315,7 @@ const en: typeof de = {
     product: "Product",
     help: "Help",
     legal: "Legal",
+    about: "About GentleBook",
     social: "Social",
     imprint: "Imprint",
     privacy: "Privacy",

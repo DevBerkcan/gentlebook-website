@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IndustryLandingPage } from "@/components/marketing/IndustryLandingPage";
+import { buildMetadata } from "@/lib/seo";
 import { getLandingPage, landingPages } from "@/content/landingPages";
 
 // Deutschsprachige Keyword-Landingpages — bewusst nur auf Deutsch, kein /en-Pendant.
@@ -14,22 +15,14 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const content = getLandingPage((await params).slug);
   if (!content) return {};
-  const url = `/${content.slug}`;
-  return {
-    // absolute: metaTitle enthält den Markennamen bereits
-    title: { absolute: content.metaTitle },
+  return buildMetadata({
+    locale: "de",
+    path: `/${content.slug}`,
+    title: content.metaTitle,
     description: content.metaDescription,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      locale: "de_DE",
-      siteName: "GentleBook",
-      title: content.metaTitle,
-      description: content.metaDescription,
-      url,
-    },
-    twitter: { card: "summary_large_image", title: content.metaTitle, description: content.metaDescription },
-  };
+    bilingual: false,
+    absolute: true,
+  });
 }
 
 export default async function Page({ params }: Params) {

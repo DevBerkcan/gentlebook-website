@@ -1,22 +1,10 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import ContactForm from "@/components/forms/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 import { isLocale, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
-  return {
-    title: dict.contactPage.title,
-    description: dict.contactPage.subtitle,
-  };
-}
+export const generateMetadata = pageMetadata("contact");
 
 export default async function ContactPage({
   params,

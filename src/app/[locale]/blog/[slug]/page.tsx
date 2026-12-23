@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/marketing/BlogArticle";
+import { buildMetadata } from "@/lib/seo";
 import { blogPosts, getBlogPost } from "@/content/blog";
 
 // Ratgeber ist aktuell deutschsprachig — bewusst kein /en-Pendant, bis
@@ -18,10 +19,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
-  return {
+  return buildMetadata({
+    locale: "de",
+    path: `/blog/${post.slug}`,
     title: post.title,
     description: post.metaDescription,
-  };
+    bilingual: false,
+    article: { publishedTime: post.publishedAt, modifiedTime: post.updatedAt },
+  });
 }
 
 export default async function BlogPostPage({

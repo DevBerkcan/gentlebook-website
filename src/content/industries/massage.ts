@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const massageContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const massageContent: IndustryContent = {
   h1: "Freie Zeit, freier Raum, freie Liege",
   intro:
     "Eine Therapeutin hat Zeit, aber alle Räume sind belegt? GentleBook plant Team und Räume zusammen und zeigt online nur Termine, die auch wirklich stattfinden können.",
+  answer: {
+    q: "Welches Buchungssystem eignet sich für Massagestudios?",
+    a: `GentleBook plant Therapeut:innen, Räume und Liegen gemeinsam und zeigt online nur Zeiten, die wirklich frei sind. Bei Partnermassagen wird die zweite Person automatisch eingeplant. Raumplanung und Partnermassage sind ab ${pricing.starter.monthly} € im Monat enthalten.`,
+  },
   painPoints: [
     {
       title: "Zwei Termine, ein Raum",

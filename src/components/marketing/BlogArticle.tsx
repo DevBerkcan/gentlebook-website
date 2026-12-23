@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Button from "@/components/ui/Button";
+import { pageLabel } from "@/content/pageLabels";
+import { faqSchema, ORG_ID } from "@/lib/schema";
 import { siteConfig, SITE_URL } from "@/lib/siteConfig";
 import type { BlogPost } from "@/content/blog/types";
 
@@ -26,24 +27,16 @@ export function BlogArticle({ post }: { post: BlogPost }) {
           "@type": "Article",
           headline: post.title,
           description: post.metaDescription,
-          author: { "@type": "Organization", name: post.author },
-          publisher: { "@type": "Organization", name: "GentleBook" },
+          author: { "@type": "Organization", name: post.author, url: `${SITE_URL}/about` },
+          publisher: { "@id": ORG_ID },
+          image: `${SITE_URL}/de/opengraph-image`,
+          inLanguage: "de-DE",
           datePublished: post.publishedAt,
           dateModified: post.updatedAt,
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: post.faq.map((item) => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }}
-      />
+      <JsonLd data={faqSchema(post.faq)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -104,7 +97,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_240px]">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             {/* Direkte Antwort zuerst — für GEO/AEO */}
             <p className="rounded-2xl border border-violet/20 bg-brand-gradient-soft p-5 text-base leading-relaxed text-ink">
               {post.directAnswer}
@@ -130,6 +123,32 @@ export function BlogArticle({ post }: { post: BlogPost }) {
                     ))}
                   </ul>
                 )}
+                {section.table && (
+                  <div className="mt-5 overflow-x-auto rounded-2xl border border-ink/10 bg-white" tabIndex={0} role="region" aria-label={section.heading}>
+                    <table className="w-full min-w-[32rem] text-left text-sm">
+                      <thead>
+                        <tr>
+                          {section.table.head.map((cell, i) => (
+                            <th key={i} scope="col" className="px-4 py-3 font-semibold text-ink">{cell}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row[0]} className="border-t border-ink/10">
+                            {row.map((cell, i) =>
+                              i === 0 ? (
+                                <th key={i} scope="row" className="px-4 py-3 align-top font-semibold text-ink">{cell}</th>
+                              ) : (
+                                <td key={i} className="px-4 py-3 align-top text-ink/80">{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
 
@@ -146,6 +165,20 @@ export function BlogArticle({ post }: { post: BlogPost }) {
                 ))}
               </div>
             </section>
+
+            <nav aria-label="Weiterlesen" className="mt-10">
+              <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Weiterlesen</h2>
+              <ul className="mt-4 space-y-3">
+                {post.related.map((path) => (
+                  <li key={path}>
+                    <Link href={path} className="inline-flex items-center gap-2 font-medium text-violet hover:underline">
+                      {pageLabel(path)}
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <div className="mt-12 rounded-3xl bg-brand-gradient p-8 text-center text-white">
               <h2 className="font-display text-xl font-semibold">

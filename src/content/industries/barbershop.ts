@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const barbershopContent: IndustryContent = {
@@ -9,6 +10,10 @@ export const barbershopContent: IndustryContent = {
   h1: "Termine und Walk-ins in einem System",
   intro:
     "Die einen buchen online, die anderen stehen einfach in der Tür. GentleBook bringt beides zusammen: Online-Buchung für feste Termine und eine digitale Warteschlange für alle, die spontan kommen.",
+  answer: {
+    q: "Welches Buchungssystem eignet sich für Barbershops mit Walk-ins?",
+    a: `GentleBook verbindet feste Online-Termine mit einer digitalen Walk-in-Warteschlange. Spontane Kunden tragen sich am Handy oder Tablet ein und sehen Position und geschätzte Wartezeit. Beides ist ab ${pricing.starter.monthly} € im Monat enthalten, ohne Provision pro Buchung.`,
+  },
   painPoints: [
     {
       title: "Volle Bank, keiner weiß, wer dran ist",

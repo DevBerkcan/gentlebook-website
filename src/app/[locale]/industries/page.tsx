@@ -1,26 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import Industries from "@/components/sections/Industries";
 import FinalCta from "@/components/sections/FinalCta";
+import { seoPages } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 import { industryPages } from "@/content/landingPages";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
-  return {
-    title: dict.industries.title,
-    description: dict.industries.text,
-  };
-}
+export const generateMetadata = pageMetadata("industries");
 
 export default async function IndustriesPage({
   params,
@@ -40,8 +29,8 @@ export default async function IndustriesPage({
             { label: dict.nav.industries },
           ]}
         />
-        <h1 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-violet">
-          {dict.nav.industries}
+        <h1 className="font-display text-xl font-medium text-violet sm:text-2xl">
+          {seoPages.industries[locale].h1}
         </h1>
       </div>
       <Industries dict={dict} />

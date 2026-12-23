@@ -1,3 +1,4 @@
+import { pricing } from "@/lib/pricing";
 import type { IndustryContent } from "@/components/marketing/IndustryLandingPage";
 
 export const digitaleKundenkarteContent: IndustryContent = {
@@ -10,6 +11,10 @@ export const digitaleKundenkarteContent: IndustryContent = {
   h1: "Die digitale Kundenkarte für dein Studio",
   intro:
     "Deine Kund:innen speichern ihre persönliche Karte in Apple Wallet oder Google Wallet. Der nächste Termin ist immer dabei, ohne zusätzliche App und ohne Plastikkarte.",
+  answer: {
+    q: "Was ist eine digitale Kundenkarte?",
+    a: `Eine digitale Kundenkarte ist die Kundenkarte eines Studios auf dem Smartphone, gespeichert in Apple Wallet oder Google Wallet statt auf Papier oder Plastik. Bei GentleBook zeigt sie den nächsten Termin und aktualisiert sich automatisch. Sie ist in allen Tarifen ab ${pricing.starter.monthly} € im Monat enthalten.`,
+  },
   painHeading: "Warum Karten aus Papier und Plastik nicht mehr passen",
   painPoints: [
     { title: "Immer im falschen Portemonnaie", text: "Die Karte liegt zu Hause, also wird die nächste angefangen. Am Ende ist keine voll." },

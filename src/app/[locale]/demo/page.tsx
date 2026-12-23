@@ -1,21 +1,9 @@
-import type { Metadata } from "next";
 import DemoQualificationForm from "@/components/forms/DemoQualificationForm";
+import { pageMetadata } from "@/lib/seo";
 import { isLocale, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
-  return {
-    title: dict.demoPage.title,
-    description: dict.demoPage.subtitle,
-  };
-}
+export const generateMetadata = pageMetadata("demo");
 
 export default async function DemoPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: localeParam } = await params;

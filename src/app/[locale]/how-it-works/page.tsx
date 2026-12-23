@@ -1,26 +1,15 @@
-import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import HowItWorks from "@/components/sections/HowItWorks";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import ProductVideo from "@/components/sections/ProductVideo";
 import FinalCta from "@/components/sections/FinalCta";
+import { seoPages } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: localeParam } = await params;
-  const locale: Locale = isLocale(localeParam) ? localeParam : "de";
-  const dict = getDictionary(locale);
-  return {
-    title: dict.howItWorks.title,
-    description: dict.howItWorks.title,
-  };
-}
+export const generateMetadata = pageMetadata("how-it-works");
 
 export default async function HowItWorksPage({
   params,
@@ -40,8 +29,8 @@ export default async function HowItWorksPage({
             { label: dict.nav.howItWorks },
           ]}
         />
-        <h1 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-violet">
-          {dict.nav.howItWorks}
+        <h1 className="font-display text-xl font-medium text-violet sm:text-2xl">
+          {seoPages["how-it-works"][locale].h1}
         </h1>
       </div>
       <HowItWorks dict={dict} locale={locale} />
