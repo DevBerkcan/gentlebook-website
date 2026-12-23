@@ -265,7 +265,7 @@ const de = {
       },
       {
         q: "Was passiert nach den 14 Testtagen?",
-        a: "Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt — deine Daten gehen dabei nicht verloren. Die Aktivierung eines Plans wird aktuell manuell innerhalb von 24 Stunden bearbeitet.",
+        a: "Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt. Deine Daten bleiben noch 30 Tage gespeichert, danach löschen wir sie. Die Aktivierung eines Plans wird aktuell manuell innerhalb von 24 Stunden bearbeitet.",
       },
       {
         q: "Sind meine Daten geschützt?",
@@ -537,7 +537,7 @@ const de = {
       {
         home: true,
         q: "Was passiert nach der 14-tägigen Testphase?",
-        a: "Im Trial kannst du GentleBook 14 Tage kostenlos mit allen Funktionen außer KI-Funktionen sowie unbegrenzten Mitarbeitern, Services und Buchungen ausprobieren. Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt — deine Daten gehen dabei nicht verloren. Eine Kreditkarte ist nicht erforderlich. Es entsteht kein automatisches kostenpflichtiges Abonnement.",
+        a: "Im Trial kannst du GentleBook 14 Tage kostenlos mit allen Funktionen außer KI-Funktionen sowie unbegrenzten Mitarbeitern, Services und Buchungen ausprobieren. Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt. Deine Daten bleiben noch 30 Tage gespeichert, danach löschen wir sie. Eine Kreditkarte ist nicht erforderlich. Es entsteht kein automatisches kostenpflichtiges Abonnement.",
       },
       {
         q: "Funktioniert GentleBook auch mit Walk-ins?",
@@ -1030,7 +1030,7 @@ const en: typeof de = {
       },
       {
         q: "What happens after the 14 trial days?",
-        a: "Without an active plan, admin access is locked afterwards — your data isn't lost. Plan activation is currently handled manually within 24 hours.",
+        a: "Without an active plan, admin access is locked afterwards. We keep your data for another 30 days and then delete it. Plan activation is currently handled manually within 24 hours.",
       },
       {
         q: "Is my data protected?",
@@ -1297,7 +1297,7 @@ const en: typeof de = {
       {
         home: true,
         q: "What happens after the 14-day trial?",
-        a: "During the trial you can try GentleBook free with all features except AI features and unlimited staff, services and bookings. Without an active plan, admin access is locked afterwards — your data isn't lost. No credit card is required. The trial does not automatically convert to a paid subscription.",
+        a: "During the trial you can try GentleBook free with all features except AI features and unlimited staff, services and bookings. Without an active plan, admin access is locked afterwards. We keep your data for another 30 days and then delete it. No credit card is required. The trial does not automatically convert to a paid subscription.",
       },
       {
         q: "Does GentleBook work with walk-ins?",
