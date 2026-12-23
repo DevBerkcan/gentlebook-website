@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Faq from "@/components/sections/Faq";
+import ObjectionSection from "@/components/sections/ObjectionSection";
 import FinalCta from "@/components/sections/FinalCta";
 import { isLocale, localizedPath, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionaries";
@@ -50,6 +51,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         </h1>
       </div>
       <Faq dict={dict} locale={locale} />
+      <ObjectionSection dict={dict} />
       <FinalCta dict={dict} locale={locale} />
     </div>
   );

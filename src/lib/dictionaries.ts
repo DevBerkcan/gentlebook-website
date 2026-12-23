@@ -21,7 +21,7 @@ const de = {
     faq: "FAQ",
     blog: "Ratgeber",
     login: "Anmelden",
-    cta: "Testzugang anfragen",
+    cta: "14 Tage kostenlos testen",
     ctaSecondary: "Demo ansehen",
     menuLabel: "Menü",
     languageLabel: "Sprache",
@@ -32,12 +32,12 @@ const de = {
     titleLine2: "Alles im Griff.",
     subline:
       "Online-Terminbuchung, Kundenverwaltung, digitale Kundenkarten, Mitarbeiterplanung und automatisierte Kundenbindung. Ohne Buchungsprovision und ohne verpflichtende Onlinezahlung für deine Kund:innen.",
-    ctaPrimary: "Persönliches Gespräch anfragen",
-    ctaSecondary: "Live-Demo ansehen",
+    ctaPrimary: "14 Tage kostenlos testen",
+    ctaSecondary: "Demo ansehen",
     trust: "Unverbindlich testen · In wenigen Schritten eingerichtet · Persönlicher Support",
     benefits: [
-      "14 Tage kostenlos testen",
-      "In wenigen Schritten eingerichtet",
+      `Ab ${pricing.starter.monthly} € im Monat`,
+      "Keine Buchungsprovision",
       "Für Smartphone, Tablet & Desktop",
       "Persönliche Unterstützung bei der Einrichtung",
     ],
@@ -95,9 +95,7 @@ const de = {
     eyebrow: "Erste Einblicke",
     title: "Sieh dir GentleBook in Aktion an.",
     text: "Ein kurzer Rundgang durch die echte Anwendung — von der Buchungsseite bis zum Dashboard.",
-    placeholderTitle: "Video folgt in Kürze",
-    placeholderText:
-      "Hier entsteht demnächst ein kurzer Einblick in die Anwendung. Bis dahin wirf gerne einen Blick auf die Beispielansichten weiter oben.",
+    playLabel: "Video abspielen (48 Sekunden)",
   },
   features: {
     eyebrow: "Alles drin, was dein Alltag braucht",
@@ -231,7 +229,7 @@ const de = {
     confirmedTitle: "Termin bestätigt",
     confirmedText: "So einfach kommt eine Buchung bei dir an — inklusive automatischer Bestätigung.",
     restart: "Ablauf erneut ansehen",
-    afterCtaLabel: "14 Tage kostenlos ausprobieren",
+    afterCtaLabel: "14 Tage kostenlos testen",
   },
   objections: {
     eyebrow: "Ist GentleBook auch für mein Unternehmen geeignet?",
@@ -332,7 +330,7 @@ const de = {
         text: "Kund:innen buchen selbstständig, Termine erscheinen zentral im System — inklusive automatischer Bestätigung.",
       },
     ],
-    ctaLabel: "Jetzt eigene Buchungsseite erstellen",
+    ctaLabel: "14 Tage kostenlos testen",
     shareHeading: "So teilst du deinen Buchungslink",
     shareChannels: [
       "Eigene Website",
@@ -372,8 +370,8 @@ const de = {
     billedYearly: "bei jährlicher Zahlung",
     trialDuration: "/ 14 Tage",
     popular: "Empfohlen",
-    ctaTrial: "Testzugang anfragen",
-    ctaActivate: "Plan anfragen",
+    ctaTrial: "14 Tage kostenlos testen",
+    ctaActivate: "14 Tage kostenlos testen",
     ctaContact: "Agency anfragen",
     disclaimer:
       "Monatlich oder jährlich im Voraus · Jederzeit zum Periodenende kündbar · Keine Provision pro Buchung.",
@@ -470,6 +468,7 @@ const de = {
     ],
   },
   faq: {
+    allLabel: "Alle Fragen und Antworten",
     eyebrow: "Noch Fragen?",
     title: "Die häufigsten Fragen — ehrlich beantwortet.",
     items: [
@@ -482,6 +481,7 @@ const de = {
         a: "GentleBook eignet sich für Dienstleistungsunternehmen, die Termine vergeben — zum Beispiel Friseure, Barbershops, Kosmetik- und Nagelstudios, Hundefriseure, Coaches, Fotograf:innen, Physiotherapie- und Wellnessanbieter, Werkstätten oder andere lokale Dienstleister.",
       },
       {
+        home: true,
         q: "Wie aufwendig ist der Umstieg von Terminbuch oder Excel?",
         a: "In wenigen Schritten eingerichtet: Leistungen anlegen, Arbeitszeiten eintragen, Buchungslink teilen. Bestehende Termine trägst du einmalig nach, danach läuft alles an einem Ort.",
       },
@@ -490,10 +490,12 @@ const de = {
         a: "Nein. Die Einrichtung ist als geführter Ablauf gedacht, keine Installation oder Programmierung nötig. Bei Fragen unterstützt dich unser persönlicher Support.",
       },
       {
+        home: true,
         q: "Was passiert mit den Daten meiner Kund:innen?",
         a: "Deine Kundendaten gehören dir. Der Umgang mit Daten ist bei GentleBook bewusst datenschutzbewusst gestaltet. Die verbindlichen Details findest du in unserer Datenschutzerklärung und auf der Seite zur Auftragsverarbeitung.",
       },
       {
+        home: true,
         q: "Brauchen meine Kund:innen eine App?",
         a: "Nein. Deine Buchungsseite läuft im Browser — auf dem Handy genauso wie am Laptop oder Tablet. Kund:innen klicken deinen Link, wählen Leistung, Zeit und Teammitglied und bekommen eine automatische Bestätigung per E-Mail.",
       },
@@ -514,10 +516,12 @@ const de = {
         a: "GentleBook verschickt automatische Bestätigungen direkt nach der Buchung sowie Erinnerungen im Vorfeld des Termins, um Terminausfälle zu reduzieren.",
       },
       {
+        home: true,
         q: "Kann ich jederzeit kündigen?",
         a: "Ja. Monats- und Jahresabos können jederzeit zum Ende des laufenden Abrechnungszeitraums gekündigt werden. Die verbindlichen Details stehen in den AGB.",
       },
       {
+        home: true,
         q: "Nimmt GentleBook eine Provision auf meine Buchungen?",
         a: "Nein. Du zahlst den festen Preis deines gewählten Monats- oder Jahresabos — unabhängig davon, wie viele Termine über deine Buchungsseite eingehen. Es gibt keine Provision pro Buchung.",
       },
@@ -526,6 +530,7 @@ const de = {
         a: "Die KI-Funktionen im Agency-Plan nutzen ein monatliches KI-Kontingent, das für den normalen Studioalltag großzügig bemessen ist und sich zu Beginn jedes Monats erneuert. Bei 80 % Verbrauch bekommst du eine E-Mail. Ist das Kontingent aufgebraucht, laufen Service-Finder und Chat automatisch ohne KI weiter — deine Kund:innen bekommen weiterhin passende Vorschläge, nur ohne KI-Formulierung. Mehr Kontingent kannst du jederzeit bei uns anfragen.",
       },
       {
+        home: true,
         q: "Was passiert nach der 14-tägigen Testphase?",
         a: "Im Trial kannst du GentleBook 14 Tage kostenlos mit allen Funktionen außer KI-Funktionen sowie unbegrenzten Mitarbeitern, Services und Buchungen ausprobieren. Ohne aktiven Plan wird die Admin-Oberfläche danach gesperrt — deine Daten gehen dabei nicht verloren. Eine Kreditkarte ist nicht erforderlich. Es entsteht kein automatisches kostenpflichtiges Abonnement.",
       },
@@ -542,7 +547,7 @@ const de = {
   finalCta: {
     title: "Deine Kunden möchten buchen. Mach es ihnen einfach.",
     text: "Sprich mit uns über deinen Betrieb. Anschließend richten wir GentleBook ein und schalten den kostenlosen 14-Tage-Test nach deiner Bestätigung frei.",
-    ctaPrimary: "Testzugang anfragen",
+    ctaPrimary: "14 Tage kostenlos testen",
     ctaSecondary: "Persönliche Demo buchen",
     trust: "14 Tage kostenlos testen · Persönlicher Support · Einfache Einrichtung",
   },
@@ -768,7 +773,7 @@ const en: typeof de = {
     faq: "FAQ",
     blog: "Guides",
     login: "Log in",
-    cta: "Request trial access",
+    cta: "Try free for 14 days",
     ctaSecondary: "Watch demo",
     menuLabel: "Menu",
     languageLabel: "Language",
@@ -779,12 +784,12 @@ const en: typeof de = {
     titleLine2: "All under control.",
     subline:
       "Online booking, client management, digital client cards, staff scheduling and automated client loyalty. No booking commission and no mandatory online payment for your clients.",
-    ctaPrimary: "Request a personal conversation",
-    ctaSecondary: "Watch the live demo",
+    ctaPrimary: "Try free for 14 days",
+    ctaSecondary: "Watch demo",
     trust: "Try it risk-free · Set up in a few steps · Personal support",
     benefits: [
-      "Free for 14 days",
-      "Set up in a few steps",
+      `From €${pricing.starter.monthly} per month`,
+      "No booking commission",
       "Works on phone, tablet & desktop",
       "Personal support during setup",
     ],
@@ -842,9 +847,7 @@ const en: typeof de = {
     eyebrow: "First look",
     title: "See GentleBook in action.",
     text: "A short walkthrough of the real application — from the booking page to the dashboard.",
-    placeholderTitle: "Video coming soon",
-    placeholderText:
-      "A short walkthrough of the application will be added here soon. Until then, take a look at the sample views above.",
+    playLabel: "Play video (48 seconds)",
   },
   features: {
     eyebrow: "Everything your day-to-day needs",
@@ -978,7 +981,7 @@ const en: typeof de = {
     confirmedTitle: "Appointment confirmed",
     confirmedText: "This is how a booking reaches you — including an automatic confirmation.",
     restart: "Watch the flow again",
-    afterCtaLabel: "Request trial access",
+    afterCtaLabel: "Try free for 14 days",
   },
   objections: {
     eyebrow: "Is GentleBook right for my business?",
@@ -1078,7 +1081,7 @@ const en: typeof de = {
         text: "Clients book themselves, appointments appear centrally in the system — with automatic confirmation.",
       },
     ],
-    ctaLabel: "Create your booking page now",
+    ctaLabel: "Try free for 14 days",
     shareHeading: "How to share your booking link",
     shareChannels: [
       "Your own website",
@@ -1114,8 +1117,8 @@ const en: typeof de = {
     billedYearly: "with annual billing",
     trialDuration: "/ 14 days",
     popular: "Recommended",
-    ctaTrial: "Request trial access",
-    ctaActivate: "Request plan",
+    ctaTrial: "Try free for 14 days",
+    ctaActivate: "Try free for 14 days",
     ctaContact: "Request Agency",
     disclaimer:
       "Monthly or annual billing in advance · Cancel at the end of the billing period · No booking commission.",
@@ -1212,6 +1215,7 @@ const en: typeof de = {
     ],
   },
   faq: {
+    allLabel: "All questions and answers",
     eyebrow: "Questions?",
     title: "The most common questions — answered honestly.",
     items: [
@@ -1224,6 +1228,7 @@ const en: typeof de = {
         a: "GentleBook suits service businesses that schedule appointments — for example hair salons, barbershops, beauty and nail studios, dog groomers, coaches, photographers, physiotherapy and wellness providers, workshops, or other local service providers.",
       },
       {
+        home: true,
         q: "How much effort is switching from a paper book or spreadsheet?",
         a: "Set up in a few steps: create your services, set working hours, share your booking link. Existing appointments are added once, then everything lives in one place.",
       },
@@ -1232,10 +1237,12 @@ const en: typeof de = {
         a: "No. Setup is designed as a guided process, no installation or coding required. Our personal support is there if you have questions.",
       },
       {
+        home: true,
         q: "What happens to my clients' data?",
         a: "Your client data belongs to you. Data handling at GentleBook is designed with privacy in mind. The binding details are covered in our privacy policy and on our data processing page.",
       },
       {
+        home: true,
         q: "Do my clients need an app?",
         a: "No. Your booking page runs in the browser — on a phone just as well as on a laptop or tablet. Clients open your link, pick a service, time and team member, and receive an automatic confirmation email.",
       },
@@ -1256,10 +1263,12 @@ const en: typeof de = {
         a: "GentleBook sends automatic confirmations right after booking and reminders ahead of the appointment to help reduce no-shows.",
       },
       {
+        home: true,
         q: "Can I cancel any time?",
         a: "Yes. Monthly and annual subscriptions can be cancelled at the end of the current billing period. The binding details are set out in our terms of service.",
       },
       {
+        home: true,
         q: "Does GentleBook take a commission on my bookings?",
         a: "No. You pay the fixed price of your selected monthly or annual subscription — no matter how many appointments come in through your booking page. There's no commission per booking.",
       },
@@ -1268,6 +1277,7 @@ const en: typeof de = {
         a: "The AI features in the Agency plan use a monthly AI allowance that is generous for everyday studio use and renews at the start of each month. You'll get an email at 80% usage. If the allowance runs out, the Service Finder and chat keep working automatically without AI — your customers still get matching suggestions, just without the AI wording. You can request more allowance from us at any time.",
       },
       {
+        home: true,
         q: "What happens after the 14-day trial?",
         a: "During the trial you can try GentleBook free with all features except AI features and unlimited staff, services and bookings. Without an active plan, admin access is locked afterwards — your data isn't lost. No credit card is required. The trial does not automatically convert to a paid subscription.",
       },
@@ -1284,7 +1294,7 @@ const en: typeof de = {
   finalCta: {
     title: "Your customers want to book. Make it easy for them.",
     text: "Talk to us about your business. We then prepare GentleBook and activate the free 14-day trial after your confirmation.",
-    ctaPrimary: "Request trial access",
+    ctaPrimary: "Try free for 14 days",
     ctaSecondary: "Book a personal demo",
     trust: "14 days free · Personal support · Easy setup",
   },

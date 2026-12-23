@@ -8,7 +8,6 @@ Zielgruppe: Geschäftsinhaber:innen (B2B) → Trial-Registrierung.
 - **Next.js 14** (App Router) · TypeScript · TailwindCSS
 - **Lenis** — Smooth Scrolling (deaktiviert bei `prefers-reduced-motion`)
 - **GSAP + ScrollTrigger** — Section-Reveals, Parallax, Counter, Text-Masken (via `gsap.matchMedia`, respektiert Reduced Motion automatisch)
-- **WebGL-Polarlicht** — eigener Fragment-Shader (`src/components/effects/AuroraCanvas.tsx`, ohne three.js), halbe Auflösung, pausiert außerhalb des Viewports, CSS-Verlauf als Fallback
 - **Gepinnte Hero-Bühne** — der Wochenkalender richtet sich beim Scrollen auf und füllt sich Termin für Termin (`src/components/sections/Hero.tsx` + `hero/HeroCalendar.tsx`); mobil & bei Reduced Motion normaler Fluss
 - Zweisprachig **DE (Standard, ohne URL-Präfix) / EN (`/en`)** — Middleware-basiert, mit hreflang-Alternates
 
@@ -33,7 +32,7 @@ Production.
 | **Preise (TBD-Platzhalter)** | `src/lib/pricing.ts` — eine Datei, Rest zieht automatisch |
 | Gesamte Copy (DE/EN) | `src/lib/dictionaries.ts` |
 | Social Proof (Kennzahlen/Zitate/Logos) | `dictionaries.ts` → `socialProof` + `src/components/sections/SocialProof.tsx` (als Platzhalter markiert) |
-| **Produkt-Video** (erste Einblicke) | Datei einfach unter `public/videos/produkt-einblick.mp4` ablegen (optional Vorschaubild `public/videos/produkt-einblick-poster.jpg`) — die Sektion (`src/components/sections/ProductVideo.tsx`) erkennt die Datei automatisch und schaltet vom Platzhalter auf den echten Player um, keine Code-Änderung nötig |
+| **Produkt-Video** (`/how-it-works`) | Video `public/gentlebook-produktvideo.mp4`, Vorschaubild `public/videos/produkt-einblick-poster.jpg`. Das Video lädt erst nach dem Klick; bei einem neuen Video beide Dateien ersetzen und die Dauer in `productVideo.playLabel` anpassen |
 | Domain (Metadata/Sitemap/Robots) | `src/app/[locale]/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` (zentral über `SITE_URL` in `src/lib/siteConfig.ts`, Standard `https://gentlebook.de`) |
 | Rechtstexte | `src/components/layout/LegalPage.tsx` — Routen `/impressum`, `/datenschutz`, `/agb` sind leere Gerüste, Inhalte kommen vom Betreiber |
 | Brand-Farben/Schatten | `tailwind.config.ts` |

@@ -3,7 +3,6 @@ import Button from "@/components/ui/Button";
 import Magnetic from "@/components/ui/Magnetic";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import AuroraCanvas from "@/components/effects/AuroraCanvas";
 import type { Dictionary } from "@/lib/dictionaries";
 import { siteConfig } from "@/lib/siteConfig";
 import { localizedPath, type Locale } from "@/lib/locales";
@@ -15,9 +14,6 @@ export default function FinalCta({ dict, locale }: { dict: Dictionary; locale: L
         data-nav-theme="dark"
         className="relative isolate overflow-hidden rounded-[2rem] bg-night px-6 py-28 text-center text-white sm:rounded-[2.75rem] sm:py-40"
       >
-        <AuroraCanvas className="-z-10" />
-        <div aria-hidden="true" className="stage-grid pointer-events-none absolute inset-0 -z-10" />
-
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             id="final-cta-title"

@@ -10,8 +10,10 @@ import type { Dictionary } from "@/lib/dictionaries";
 import { siteConfig } from "@/lib/siteConfig";
 import { localizedPath, type Locale } from "@/lib/locales";
 
-export default function Faq({ dict, locale, index }: { dict: Dictionary; locale: Locale; index?: string }) {
+export default function Faq({ dict, locale, index, homeOnly = false }: { dict: Dictionary; locale: Locale; index?: string; homeOnly?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
+  // Startseite: nur die kaufentscheidenden Fragen, alle übrigen auf /faq
+  const items = homeOnly ? dict.faq.items.filter((item) => item.home) : dict.faq.items;
   const contactHref = localizedPath(locale, siteConfig.routes.contact);
 
   return (
@@ -29,11 +31,16 @@ export default function Faq({ dict, locale, index }: { dict: Dictionary; locale:
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
+            {homeOnly && (
+              <Link href={localizedPath(locale, siteConfig.routes.faq)} className="mt-6 block font-semibold text-violet hover:underline">
+                {dict.faq.allLabel}
+              </Link>
+            )}
           </Reveal>
         </div>
 
         <div className="border-t border-ink/10">
-          {dict.faq.items.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             const panelId = `faq-panel-${i}`;
             const buttonId = `faq-button-${i}`;
