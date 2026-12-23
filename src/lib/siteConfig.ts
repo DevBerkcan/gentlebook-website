@@ -9,10 +9,10 @@ const externalAppUrl = (
   "https://app.gentlebook.de"
 ).replace(/\/$/, "");
 
-/** Öffentliche Domain der Marketing-Website (Canonical, Sitemap, Robots, JSON-LD). */
+/** Öffentliche Hauptadresse der Marketing-Website (Canonical, Sitemap, Robots, JSON-LD). gentlebook.de ohne www leitet hierher weiter. */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://gentlebook.de"
+  "https://www.gentlebook.de"
 ).replace(/\/$/, "");
 
 /** API der App: Das Testformular legt hier das Buchungssystem an. */
