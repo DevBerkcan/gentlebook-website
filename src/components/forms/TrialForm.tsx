@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
@@ -27,6 +27,7 @@ type Copy = {
   fallbackTitle: string;
   fallbackText: string;
   errorLimit: string;
+  partnerHint: string;
 };
 
 /** Werte wie IndustryType in der App-API. */
@@ -51,6 +52,14 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
   const [email, setEmail] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Empfehlungslink eines Vertriebspartners: /register?partner=CODE. Nur aus der Adresse gelesen,
+  // nichts wird im Browser gespeichert.
+  const [partnerCode, setPartnerCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("partner")?.trim().toLowerCase();
+    if (code && /^[a-z0-9]{4,16}$/.test(code)) setPartnerCode(code);
+  }, []);
 
   /** true: Buchungssystem vorbereitet und E-Mail verschickt. false: App nicht erreichbar. */
   async function createTrial(payload: Record<string, unknown>): Promise<boolean> {
@@ -98,13 +107,13 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
     trackEvent("signup_started");
     try {
       const website = String(form.get("website") ?? "");
-      const created = await createTrial({ name, email, company, industry, privacyAcknowledged, website });
+      const created = await createTrial({ name, email, company, industry, privacyAcknowledged, website, partnerCode });
       if (!created) {
         // App nicht erreichbar: Anmeldung per E-Mail ans Team, damit niemand verloren geht.
         const res = await fetch("/api/trial", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, company, industry, locale, privacyAcknowledged }),
+          body: JSON.stringify({ name, email, company, industry, locale, privacyAcknowledged, partnerCode }),
         });
         if (!res.ok) throw new Error("request_failed");
       }
@@ -237,6 +246,12 @@ export default function TrialForm({ dict, locale }: { dict: Copy; locale: Locale
       <p className="rounded-xl bg-teal/10 px-4 py-3 text-xs leading-relaxed text-ink/70">
         {dict.hint}
       </p>
+
+      {partnerCode && (
+        <p className="rounded-xl bg-lavender/60 px-4 py-3 text-xs leading-relaxed text-ink/70">
+          {dict.partnerHint}
+        </p>
+      )}
 
       <button
         type="submit"
