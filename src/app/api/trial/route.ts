@@ -30,6 +30,10 @@ export async function POST(request: Request) {
       company: body.company,
       industry: body.industry ?? null,
       locale: body.locale ?? null,
+      partnerCode:
+        typeof body.partnerCode === "string" && /^[a-z0-9]{4,16}$/i.test(body.partnerCode)
+          ? `${body.partnerCode} (Empfehlungslink: im Superadmin „Geworben von“ setzen)`
+          : null,
       privacyAcknowledged: "Ja",
       requestReceivedAt: new Date().toISOString(),
       accountCreated: "Nein",

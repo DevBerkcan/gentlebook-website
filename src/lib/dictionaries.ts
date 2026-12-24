@@ -674,6 +674,8 @@ const de = {
       fallbackText:
         "Die automatische Einrichtung ist gerade nicht erreichbar. Wir richten deinen Testzugang von Hand ein und melden uns per E-Mail.",
       errorLimit: "Zu viele Versuche. Bitte warte etwas und versuch es dann erneut.",
+      partnerHint:
+        "Du kommst über die Empfehlung eines GentleBook-Vertriebspartners. Dein Studio wird dieser Empfehlung zugeordnet: Die Person, die dich eingeladen hat, sieht Name und Status deines Studios in ihrem Partnerbereich und bleibt deine persönliche Ansprechperson.",
     },
   },
   demoPage: {
@@ -1431,6 +1433,8 @@ const en: typeof de = {
       fallbackTitle: "Thanks! We've got your sign-up.",
       fallbackText: "Automatic setup is unavailable right now. We'll set up your trial by hand and get back to you by email.",
       errorLimit: "Too many attempts. Please wait a while and try again.",
+      partnerHint:
+        "You were referred by a GentleBook sales partner. Your studio will be linked to this referral: the person who invited you can see your studio's name and status in their partner area and remains your personal contact.",
     },
   },
   demoPage: {
